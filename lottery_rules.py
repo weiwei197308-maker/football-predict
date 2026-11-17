@@ -804,6 +804,47 @@ def validate_core_script(script, expected_home="", expected_away=""):
     for _w in probs_check["warnings"]:
         warnings.append(f"net_goal_probabilities：{_w}")
 
+    # 概率最高桶 vs net_goal_interval 一致性检查（分层 error / warning）
+    # 逻辑：interval 是核心剧本的净胜球区间声明，概率分布是其"信念分布"。
+    # 两者可不一致（LLM 在相邻桶间边界模糊），但不能**方向矛盾**
+    # （interval 说主胜方向，概率最高却是"平"或"客胜"）。
+    #   - interval 在最高桶集合里 → 通过
+    #   - interval 不在最高桶里，且赛果方向矛盾 → 硬 error（真正逻辑错误）
+    #   - interval 不在最高桶里，但赛果方向相同 → warning（边界模糊，允许继续）
+    if probs_check["ok"] and interval is not None and probs_check["probabilities"]:
+        probs_dict = probs_check["probabilities"]
+        max_prob = max(probs_dict.values())
+        interval_prob = float(probs_dict.get(interval, 0.0))
+        top_buckets = [
+            b for b in NET_GOAL_BUCKETS
+            if abs(float(probs_dict.get(b, 0.0)) - max_prob) <= 1e-9
+        ]
+        if interval not in top_buckets:
+            bucket_to_result = {
+                "主胜2+": "主胜", "主胜1": "主胜",
+                "平": "平局",
+                "客胜1": "客胜", "客胜2+": "客胜",
+            }
+            interval_res = bucket_to_result.get(interval, "未知")
+            top_res = bucket_to_result.get(top_buckets[0], "未知")
+            # 硬 error：interval 与概率最高桶赛果方向矛盾
+            if interval_res != top_res:
+                errors.append(
+                    f"net_goal_probabilities 最高概率桶为 {'/'.join(top_buckets)}"
+                    f"（赛果方向={top_res}），但 net_goal_interval 声明为 {interval}"
+                    f"（赛果方向={interval_res}）；"
+                    "两者赛果方向必须一致——请修正 interval 或概率分布后重新输出"
+                )
+            # warning：方向一致但概率桶偏离（LLM 在相邻桶间边界模糊）
+            else:
+                warnings.append(
+                    f"net_goal_probabilities 最高概率桶为 {'/'.join(top_buckets)}"
+                    f"（{max_prob:.2f}），但 net_goal_interval 声明为 {interval}"
+                    f"（概率={interval_prob:.2f}）；"
+                    "两者赛果方向一致（都是" + interval_res + "），"
+                    "允许继续，但建议 interval 对齐最高概率桶"
+                )
+
     match_script = str(original.get("match_script") or "").strip()
     net_reasoning = str(original.get("net_goal_reasoning") or "").strip()
     uncertainties = original.get("uncertainties", [])

@@ -279,6 +279,91 @@ class TestCoreValidatorIntegration(unittest.TestCase):
         self.assertFalse(any("net_goal_probabilities" in w for w in r["warnings"]))
 
 
+class TestProbabilityIntervalDirectionConsistency(unittest.TestCase):
+    """回归：2026-11-07 周六019 西班牙人vs拉科鲁尼亚。
+
+    原输出 interval=主胜1（方向主胜），但概率最高桶是平（0.30），
+    且 full_time_result=主胜、primary_score=2:1 又指向主胜，链条自相矛盾。
+    规则：方向矛盾 → 硬 error；方向一致但桶不同 → warning 允许继续。
+    """
+
+    def _script(self, **over):
+        s = {
+            "home_team": "西班牙人", "away_team": "拉科鲁尼亚",
+            "full_time_result": "主胜", "net_goal_interval": "主胜1",
+            "primary_score": "2:1", "alternative_scores": ["1:0", "1:1", "0:1"],
+            "match_script": "西班牙人主场略占主动，但拉科鲁尼亚排名更高、反击有威胁。",
+            "net_goal_reasoning": "净胜球分布集中在平局与主胜1球，故取主胜1。",
+            "uncertainties": ["拉科鲁尼亚排名更高"], "confidence": "低",
+        }
+        s.update(over)
+        return s
+
+    def test_original_blocked_case_is_error(self):
+        # 原始被拦截输出：主胜方向与最高概率桶"平"方向矛盾
+        probs = {"主胜2+": 0.15, "主胜1": 0.28, "平": 0.30, "客胜1": 0.20, "客胜2+": 0.07}
+        r = validate_core_script(self._script(net_goal_probabilities=probs))
+        self.assertFalse(r["ok"])
+        errs = [e for e in r["errors"] if "net_goal_probabilities" in e]
+        self.assertEqual(len(errs), 1)
+        self.assertIn("平", errs[0])
+        self.assertIn("主胜1", errs[0])
+        self.assertIn("方向", errs[0])
+
+    def test_away_interval_vs_draw_top_is_error(self):
+        # 对称场景：客胜方向区间 + 概率最高为平，同样必须阻断
+        probs = {"主胜2+": 0.05, "主胜1": 0.10, "平": 0.35, "客胜1": 0.30, "客胜2+": 0.20}
+        r = validate_core_script(self._script(
+            full_time_result="客胜", net_goal_interval="客胜1",
+            primary_score="0:1", alternative_scores=["0:2"],
+            net_goal_probabilities=probs))
+        self.assertFalse(r["ok"])
+        self.assertTrue(any(
+            "net_goal_probabilities" in e and "客胜1" in e for e in r["errors"]))
+
+    def test_same_direction_adjacent_bucket_is_warning(self):
+        # 2026-11-05 周四006 同类：主胜2+ 最高（0.38）vs interval 主胜1（0.34）
+        probs = {"主胜2+": 0.38, "主胜1": 0.34, "平": 0.16, "客胜1": 0.09, "客胜2+": 0.03}
+        r = validate_core_script(self._script(net_goal_probabilities=probs))
+        self.assertTrue(r["ok"])
+        self.assertFalse(any("net_goal_probabilities" in e for e in r["errors"]))
+        self.assertTrue(any(
+            "net_goal_probabilities" in w and "允许继续" in w for w in r["warnings"]))
+
+    def test_same_direction_non_adjacent_is_warning(self):
+        probs = {"主胜2+": 0.25, "主胜1": 0.45, "平": 0.15, "客胜1": 0.10, "客胜2+": 0.05}
+        r = validate_core_script(self._script(
+            net_goal_interval="主胜2+", primary_score="3:1",
+            alternative_scores=["2:0"], net_goal_probabilities=probs))
+        self.assertTrue(r["ok"])
+        self.assertTrue(any(
+            "net_goal_probabilities" in w and "允许继续" in w for w in r["warnings"]))
+
+    def test_tie_top_buckets_containing_interval_passes(self):
+        # 并列最高且包含 interval，不应误报
+        probs = {"主胜2+": 0.10, "主胜1": 0.40, "平": 0.40, "客胜1": 0.05, "客胜2+": 0.05}
+        r = validate_core_script(self._script(net_goal_probabilities=probs))
+        self.assertTrue(r["ok"])
+        self.assertFalse(any("net_goal_probabilities" in e for e in r["errors"]))
+
+    def test_fix_a_switch_whole_chain_to_draw_passes(self):
+        # 修复示例 A：信念确实偏平 → 胜平负/区间/主推比分/概率全部改为平方向
+        probs = {"主胜2+": 0.10, "主胜1": 0.27, "平": 0.33, "客胜1": 0.22, "客胜2+": 0.08}
+        r = validate_core_script(self._script(
+            full_time_result="平局", net_goal_interval="平", primary_score="1:1",
+            alternative_scores=["0:0", "2:1"], net_goal_probabilities=probs))
+        self.assertTrue(r["ok"], msg=r["errors"])
+        self.assertAlmostEqual(
+            r["normalized"]["net_goal_probabilities"]["平"], 0.33, places=9)
+
+    def test_fix_b_realign_probabilities_within_main_win_passes(self):
+        # 修复示例 B：坚持主胜 → 把主胜1 提为最高（0.34），平降到 0.26
+        probs = {"主胜2+": 0.15, "主胜1": 0.34, "平": 0.26, "客胜1": 0.18, "客胜2+": 0.07}
+        r = validate_core_script(self._script(net_goal_probabilities=probs))
+        self.assertTrue(r["ok"], msg=r["errors"])
+        self.assertFalse(any("net_goal_probabilities" in e for e in r["errors"]))
+
+
 def _base_parsed(**over):
     p = {
         "胜平负推荐": "主胜", "净胜球分布": "主胜1",
