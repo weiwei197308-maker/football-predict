@@ -15,7 +15,7 @@ OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
 TARGET_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "模拟30.csv")
 
 CSV_HEADER = [
-    "日期", "编号", "联赛", "对阵", "信心指数",
+    "日期", "编号", "联赛", "对阵", "信心指数", "让球信心指数",
     "AI让球预测", "让球赔率", "AI胜平负预测", "胜平负赔率",
     "实际赛果", "让球命中", "胜平负命中",
     "模拟投注额", "模拟盈亏", "错题标签(归因)",
@@ -90,7 +90,9 @@ def build_row(analysis_row, football_rows, review_data, mmdd):
     num = analysis_row["编号"].strip()
     league = analysis_row["联赛"].strip()
     matchup = clean_matchup(analysis_row["对阵"])
-    confidence = analysis_row["信心指数"].strip()
+    confidence = analysis_row["信心指数"].strip()  # 胜平负沿用场级信心
+    # 让球独立信心；旧分析 CSV 无「让球信心指数」列时回退场级信心
+    rq_confidence = (analysis_row.get("让球信心指数", "").strip() or confidence)
     spf_reco = analysis_row["胜平负推荐"].strip()
     handicap_reco = analysis_row["让球推荐"].strip()
 
@@ -171,7 +173,7 @@ def build_row(analysis_row, football_rows, review_data, mmdd):
             status, bet_amount = STATUS_NO_DATA, 0
 
     return [
-        mmdd, num, league, matchup, confidence,
+        mmdd, num, league, matchup, confidence, rq_confidence,
         handicap_reco, handicap_odds, spf_reco, spf_odds,
         result_display, handicap_hit, spf_hit,
         bet_amount, pl, attribution,

@@ -71,7 +71,9 @@ def build_row(analysis_row, football_rows, review_data, mmdd):
     num = analysis_row["编号"].strip()
     league = analysis_row["联赛"].strip()
     matchup = clean_matchup(analysis_row["对阵"])
-    confidence = analysis_row["信心指数"].strip()
+    # 总进球独立信心；旧分析 CSV 无「总进球信心指数」列时回退场级信心
+    confidence = (analysis_row.get("总进球信心指数", "").strip()
+                  or analysis_row["信心指数"].strip())
     goals_reco_raw = analysis_row["总进球推荐"].strip()
 
     goal_nums = parse_total_goals_list(goals_reco_raw)

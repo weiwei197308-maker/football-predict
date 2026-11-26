@@ -123,7 +123,9 @@ def build_row(analysis_row, football_rows, review_data, mmdd, snapshot=None):
     num = analysis_row["编号"].strip()
     league = analysis_row["联赛"].strip()
     matchup = clean_matchup(analysis_row["对阵"])
-    confidence = analysis_row["信心指数"].strip()
+    # 半全场独立信心；旧分析 CSV 无「半全场信心指数」列时回退场级信心
+    confidence = (analysis_row.get("半全场信心指数", "").strip()
+                  or analysis_row["信心指数"].strip())
     hf_reco_raw = analysis_row["半全场推荐"].strip()
     # 半全场来源由 analyze.py 写入；旧 CSV 无该列时 .get 回退空串
     hf_source = str(analysis_row.get("半全场来源", "") or "").strip()

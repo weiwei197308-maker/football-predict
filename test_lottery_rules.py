@@ -1434,8 +1434,8 @@ class TestFailedResultRow(unittest.TestCase):
             "核心剧本校验报告内容",
         )
         self.assertEqual(set(row.keys()), set(CSV_FIELDNAMES))
-        # v2 让球推导 + 半全场来源扩展：前 22 列名称与顺序逐字不变，新字段仅在尾部追加
-        self.assertEqual(len(CSV_FIELDNAMES), 28)
+        # v2 让球推导 + 半全场来源 + 分玩法信心扩展：前 22 列名称与顺序逐字不变，新字段仅在尾部追加
+        self.assertEqual(len(CSV_FIELDNAMES), 31)
         self.assertEqual(
             CSV_FIELDNAMES[:22],
             ["编号", "联赛", "对阵", "开赛",
@@ -1447,7 +1447,7 @@ class TestFailedResultRow(unittest.TestCase):
         self.assertEqual(
             CSV_FIELDNAMES[22:],
             ["让球次选", "净胜球概率分布", "让球结果概率", "概率来源", "让球推导版本",
-             "半全场来源"],
+             "半全场来源", "让球信心指数", "总进球信心指数", "半全场信心指数"],
         )
         # 五种玩法推荐字段必须为空
         for f in ("胜平负推荐", "让球推荐", "总进球推荐", "半全场推荐", "比分推荐"):
