@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>阶段性分析报告</title><style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+line-height:1.7;color:#1f2329;background:#f5f6f7;margin:0;padding:32px 16px}
+.wrap{max-width:1080px;margin:0 auto;background:#fff;padding:40px 44px;border-radius:12px;
+box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h1{font-size:26px;border-bottom:3px solid #2f54eb;padding-bottom:12px;margin:0 0 20px}
+h2{font-size:21px;margin:32px 0 14px;padding-left:10px;border-left:4px solid #2f54eb}
+h3{font-size:17px;margin:22px 0 10px;color:#2f54eb}
+p{margin:10px 0}
+blockquote{margin:14px 0;padding:12px 16px;background:#f0f5ff;border-left:4px solid #91caff;
+color:#555;border-radius:0 6px 6px 0;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid #e3e6eb;padding:8px 10px;text-align:left;white-space:nowrap}
+th{background:#2f54eb;color:#fff;font-weight:600}
+tbody tr:nth-child(even){background:#f7f8fa}
+tbody tr:hover{background:#eef3ff}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:5px 0}
+code{background:#f0f1f3;padding:2px 6px;border-radius:4px;font-size:13px;
+font-family:"SF Mono",Menlo,Consolas,monospace}
+strong{color:#c1432b}
+hr{border:none;border-top:1px dashed #d0d3d9;margin:26px 0}
+@media print{body{background:#fff;padding:0}.wrap{box-shadow:none;padding:0}}
+</style></head><body><div class="wrap"><h1>阶段性分析报告（第二周期）</h1>
+<blockquote>数据范围：2026-09-27 ~ 2026-12-01，共 60 个销售日、757 场已复盘比赛。<br>数据来源：<code>output/每日记录_*.json</code>（逐场复盘）+ <code>shadow_experiment/reports/</code>（影子实验，截至 2026-12-01）。<br>统计口径：逐场判定，有效 = 该场该玩法「预判非空且赛果非空」；半全场额外剔除「含非法编码 / 非法输出已清空」。各玩法有效样本 752~755 场。<br>本报告为只读分析，不修改任何原始数据、不调整生产预测逻辑。所有结论不构成投注建议。</blockquote>
+<hr>
+<h2>一、五种玩法总体命中率</h2>
+<p><strong>关键口径提示：单选与多选不能直接比较。</strong> 胜平负、让球为单选（首选命中）；总进球固定 3 候选、半全场约 2.2 候选、比分约 2 候选，命中 = 实际落入候选集合（覆盖率口径），天然偏高。</p>
+<table><thead><tr><th>玩法</th><th>选择方式</th><th>平均候选数</th><th>命中 / 有效</th><th>命中率</th></tr></thead><tbody><tr><td>胜平负</td><td>单选首选</td><td>1.0</td><td>435 / 755</td><td><strong>57.6%</strong></td></tr><tr><td>让球</td><td>单选首选</td><td>1.0</td><td>325 / 755</td><td><strong>43.0%</strong></td></tr><tr><td>总进球</td><td>3 候选覆盖</td><td>3.0</td><td>460 / 755</td><td><strong>60.9%</strong></td></tr><tr><td>半全场</td><td>多候选覆盖</td><td>~2.2</td><td>389 / 752</td><td><strong>51.7%</strong></td></tr><tr><td>比分</td><td>多候选覆盖</td><td>~2.0</td><td>176 / 755</td><td><strong>23.3%</strong></td></tr></tbody></table>
+<ul><li>单选维度：<strong>胜平负（57.6%）显著强于让球（43.0%）</strong>，让球是当前最弱的单选玩法。</li><li>总进球 60.9% 看似最高，但它是 3 候选覆盖率，与影子实验 C 正式组覆盖率 60.75%（400 场）完全吻合，属口径特性而非预测力优势。</li></ul>
+<hr>
+<h2>二、不同联赛的玩法优势（联赛 × 玩法矩阵）</h2>
+<p>仅列样本 ≥ 8 场的联赛；单元格为「命中率」（命中/有效见附注）。<strong>加粗为该联赛相对突出的玩法</strong>。</p>
+<table><thead><tr><th>联赛</th><th>场次</th><th>胜平负</th><th>让球</th><th>总进球</th><th>半全场</th><th>比分</th></tr></thead><tbody><tr><td>葡萄牙超级联赛</td><td>20</td><td><strong>70%</strong></td><td>40%</td><td><strong>80%</strong></td><td>50%</td><td><strong>40%</strong></td></tr><tr><td>意大利甲级联赛</td><td>73</td><td><strong>66%</strong></td><td>40%</td><td><strong>67%</strong></td><td><strong>63%</strong></td><td>27%</td></tr><tr><td>欧洲国家联赛</td><td>73</td><td><strong>68%</strong></td><td><strong>53%</strong></td><td>56%</td><td><strong>60%</strong></td><td>29%</td></tr><tr><td>欧洲冠军联赛</td><td>62</td><td><strong>66%</strong></td><td>37%</td><td>48%</td><td><strong>63%</strong></td><td>21%</td></tr><tr><td>日本联赛杯</td><td>9</td><td><strong>89%</strong></td><td>22%</td><td>78%</td><td>56%</td><td>56%</td></tr><tr><td>西班牙甲级联赛</td><td>59</td><td>58%</td><td>47%</td><td>53%</td><td>48%</td><td>25%</td></tr><tr><td>德国甲级联赛</td><td>62</td><td>55%</td><td>48%</td><td>52%</td><td>50%</td><td>26%</td></tr><tr><td>法国甲级联赛</td><td>29</td><td>59%</td><td>38%</td><td><strong>79%</strong></td><td>45%</td><td>24%</td></tr><tr><td>巴西甲级联赛</td><td>33</td><td>55%</td><td>52%</td><td><strong>73%</strong></td><td>58%</td><td>27%</td></tr><tr><td>欧罗巴联赛</td><td>39</td><td>54%</td><td>31%</td><td><strong>72%</strong></td><td>33%</td><td>21%</td></tr><tr><td>英格兰冠军联赛</td><td>19</td><td>58%</td><td>37%</td><td><strong>74%</strong></td><td>42%</td><td>37%</td></tr><tr><td>英格兰超级联赛</td><td>63</td><td>49%</td><td>43%</td><td><strong>65%</strong></td><td>47%</td><td>13%</td></tr><tr><td>瑞典超级联赛</td><td>18</td><td>67%</td><td>39%</td><td>61%</td><td>61%</td><td><strong>56%</strong></td></tr><tr><td>荷兰甲级联赛</td><td>28</td><td>57%</td><td>46%</td><td>50%</td><td>57%</td><td>14%</td></tr><tr><td>挪威超级联赛</td><td>15</td><td>60%</td><td>20%</td><td>73%</td><td>53%</td><td>20%</td></tr><tr><td>亚洲冠军精英联赛</td><td>14</td><td>64%</td><td>36%</td><td>57%</td><td><strong>64%</strong></td><td>7%</td></tr><tr><td>国际赛</td><td>13</td><td>62%</td><td>54%</td><td>38%</td><td>62%</td><td>8%</td></tr><tr><td>日本职业联赛</td><td>17</td><td>41%</td><td>29%</td><td>47%</td><td>35%</td><td>12%</td></tr><tr><td>韩国职业联赛</td><td>10</td><td>30%</td><td><strong>60%</strong></td><td><strong>80%</strong></td><td>40%</td><td>20%</td></tr><tr><td>澳大利亚超级联赛</td><td>11</td><td>36%</td><td><strong>64%</strong></td><td>45%</td><td>27%</td><td>9%</td></tr><tr><td>美国职业大联盟</td><td>12</td><td>42%</td><td>33%</td><td>58%</td><td>42%</td><td>25%</td></tr><tr><td>芬兰超级联赛</td><td>10</td><td>60%</td><td>60%</td><td>60%</td><td>60%</td><td>10%</td></tr></tbody></table>
+<blockquote>注：样本 &lt; 15 场的联赛（日本联赛杯、韩职、澳超、芬超、国际赛、亚冠精英等）波动大，结论仅作方向性参考。</blockquote>
+<p><strong>各玩法的优势联赛：</strong></p>
+<ul><li><strong>胜平负</strong>：日本联赛杯(89)、葡超(70)、欧国联(68)、意甲/欧冠(66) 强；韩职(30)、澳超(36)、日职(41)、英超(49) 弱。</li><li><strong>让球</strong>：整体偏弱，仅澳超(64)、韩职(60)、芬超(60)、国际赛(54)、欧国联(53)、巴西(52) 过半；日职(29)、欧罗巴(31)、欧冠(37)、英冠(37)、法甲(38) 最弱。</li><li><strong>总进球</strong>：葡超(80)、韩职(80)、法甲(79)、英冠(74)、巴西(73)、挪超(73)、欧罗巴(72) 强；国际赛(38)、澳超(45)、日职(47)、欧冠(48) 弱。</li><li><strong>半全场</strong>：亚冠精英(64)、意甲/欧冠(63)、国际赛(62)、欧国联(60) 强；澳超(27)、欧罗巴(33)、日职(35) 弱。</li><li><strong>比分</strong>：瑞典超(56)、日本联赛杯(56)、葡超(40)、英冠(37) 相对高；亚冠精英(7)、国际赛(8)、澳超(9)、日职(12)、英超(13) 极低。</li></ul>
+<hr>
+<h2>三、命中率分析</h2>
+<h3>3.1 单选玩法：让球是系统性短板</h3>
+<ul><li>胜平负 57.6%：单选三选一，高于随机基准(33%)与市场热门基准，具备一定判断力。</li><li>让球 43.0%：单选三选一，仅略高于随机，且<strong>由 V2 净胜球概率映射程序生成</strong>（非 AI 自由输出）。影子实验 C 正式首选命中 42.58%，与本统计一致。让球低命中率叠加负期望区间，是当前最主要的亏损来源。</li></ul>
+<h3>3.2 多选玩法：覆盖率≠预测力</h3>
+<ul><li>总进球 60.9%（3 候选）：影子实验显示 C 正式覆盖率(60.75%) 与市场前三(62.75%) 几乎持平，<strong>首选命中率市场 22.25% &gt; C 正式 20.5%</strong>，模型对总进球未体现显著增量价值。</li><li>半全场 51.7%（~2.2 候选）：C 正式覆盖率(51.12%) 低于市场前三(66.48%)，但首选命中 C 正式 29.49% 高于 A 盲判 24.16%。</li><li>比分 23.3%（~2 候选）：精确比分本身极难，命中率低属正常，不宜作为主投注玩法。</li></ul>
+<h3>3.3 时间趋势（稳定期 10–11 月为主）</h3>
+<table><thead><tr><th>月份</th><th>胜平负</th><th>让球</th><th>总进球</th><th>半全场</th><th>比分</th><th>样本</th></tr></thead><tbody><tr><td>2026-09</td><td>80%</td><td>50%</td><td>60%</td><td>63%</td><td>37%</td><td>30（小样本）</td></tr><tr><td>2026-10</td><td>57%</td><td>44%</td><td>60%</td><td>51%</td><td>24%</td><td>368</td></tr><tr><td>2026-11</td><td>57%</td><td>41%</td><td>62%</td><td>52%</td><td>21%</td><td>350</td></tr><tr><td>2026-12</td><td>43%</td><td>57%</td><td>57%</td><td>43%</td><td>0%</td><td>7（不具代表性）</td></tr></tbody></table>
+<ul><li>9 月样本仅 30 场，胜平负 80% 为小样本噪声，不具参考性。</li><li><strong>稳定期（10–11 月，718 场）：胜平负 57%、让球 42%、总进球 61%、半全场 51%、比分 22%</strong>，各玩法命中率高度平稳，未见随时间漂移。</li><li>让球从 44% 微降至 41%，与让球持续偏弱一致，需重点关注。</li></ul>
+<hr>
+<h2>四、联赛命中率特点（重点画像）</h2>
+<ol><li><strong>葡超 = 最优联赛</strong>：胜平负 70% + 总进球 80% + 比分 40%，三项全能，样本 20 场尚可，可作为胜平负/总进球的优选池。</li><li><strong>意甲 / 欧冠 = 胜平负 + 半全场双强</strong>：胜平负均 66%、半全场均 63%，但让球仅 40%/37%。适合胜平负与半全场，回避让球。</li><li><strong>英超 = 方向难料、进球可测</strong>：胜平负仅 49%、比分 13%（最低之一），但总进球 65% 尚可。英超不宜重注胜平负，可侧总进球。</li><li><strong>日职 = 全面最弱</strong>：胜平负 41 / 让球 29 / 半全场 35 / 比分 12，五项全线下滑，建议整体降权或回避。</li><li><strong>韩职 / 澳超 = 方向弱、让球与进球强</strong>：韩职胜平负仅 30% 但让球 60%、总进球 80%；澳超胜平负 36%、半全场 27% 但让球 64%。这与既有观察一致——东亚/澳洲联赛半场领先极少被逆转、平局与客队方向被模型低估，导致胜平负方向误判集中，但让球与进球数仍有把握。</li><li><strong>法甲 / 巴西 / 英冠 / 欧罗巴 = 总进球高地</strong>：总进球 72%~79%，可作为总进球玩法的重点联赛。</li></ol>
+<hr>
+<h2>五、有价值的洞察与建议</h2>
+<ol><li><strong>让球是当前最大改进空间。</strong> 43% 的单选命中 + 由 V2 程序生成 + 低赔率区负期望，三者叠加。既有数据：让球赔率 &lt;2.0 为负 ROI 区（AI 高信心但 ROI −26.2%），≥2.0 在让−1 平方向 ROI +29%。建议让球在赔率 &lt;2.0 区以市场为准、重点排查让平，不盲目独立判断。</li></ol>
+<ol><li><strong>总进球「高命中率」是口径幻觉。</strong> 60.9% 是 3 候选覆盖率，与市场前三几乎重合（既有审计：~69% 完全复述市场、净增命中为 0）。评估总进球应看「首选命中率」与「相对市场的增量」，而非覆盖率。</li></ol>
+<ol><li><strong>联赛差异化配置优于全联赛均投。</strong> 数据支持按「玩法 × 联赛」做选择：胜平负优选葡超/意甲/欧国联、回避韩职/澳超/日职；总进球侧重法甲/葡超/韩职/巴西；让球仅在澳超/韩职/国际赛等少数联赛过半，其余联赛让球应降权。</li></ol>
+<ol><li><strong>胜平负存在已验证的正期望区间。</strong> 既有结论：赔率 [1.0,1.4) 且信心 7–8 的场次 47 场累计 +305 元、ROI +6.5%、回撤极浅；赔率 [1.4,1.5) 为负期望区间（20 场仅中 10 场）。建议把胜平负投注集中在低赔高信心区间。</li></ol>
+<ol><li><strong>影子实验 300 场节点：复核环节未带来显著提升。</strong> 总进球 A/B 首选命中 McNemar p=1.0000、让球 p=0.3713、半全场 p=0.5601，三玩法「B 复核相对 A 盲判」均未达显著（校正 α=0.0167）。结论仅作观察，不构成修改生产逻辑的依据；但提示「复核」机制当前未产生可测量的增益。</li></ol>
+<ol><li><strong>半全场的东亚/澳洲规律可固化为联赛先验。</strong> 日职/韩职/日联杯/澳超半场领先几乎不被逆转、AA 与 DD 占比高，可作为这些联赛半全场与让球的联赛级基线输入（属数据输入源增强，非修改预测规则）。</li></ol>
+<hr>
+<h3>附：口径与限制</h3>
+<ul><li>本报告「命中率」对单选玩法指首选命中，对多选玩法指候选集合覆盖，二者不可横向比较。</li><li>早期（约 10 月前）每日记录缺少 valid 字段，本报告统一改为逐场判定有效性，避免按天累加失真。</li><li>小样本联赛（&lt;15 场）命中率波动大，结论仅作方向性参考。</li><li>影子实验对照结论基于 2026-12-01 报告（总进球 400 场、让球/半全场 357 场）。</li><li>所有结论不构成投注建议；阶段观察节点未达统计显著前，不据此调整生产预测逻辑。</li></ul></div></body></html>
