@@ -66,5 +66,8 @@ echo ""
 echo "---------- 错题归因总表（第 5 张表，可选步骤） ----------"
 run_step_soft "错题归因总表生成" "⚠️ 错题归因总表生成失败，跳过" python3 build_attribution_table.py
 
+echo "---------- 分玩法信心跟踪（可选步骤） ----------"
+run_step_soft "分玩法信心跟踪" "⚠️ 分玩法信心跟踪失败，跳过" python3 track_play_confidence.py
+
 echo "==================== 全部完成 ===================="
 echo "本次运行日志：$LOG_FILE"
