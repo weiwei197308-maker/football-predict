@@ -47,6 +47,18 @@ def play_conf_line(r):
     return " · ".join(parts)
 
 
+# 总进球命中率前五联赛（口径：阶段性分析报告_2026-12-02 §二，
+# 葡超80 / 韩职80 / 法甲79 / 英冠74 / 巴西73；CSV 联赛字段为简称，巴西甲级作“巴甲”）。
+# 飞书卡片 markdown 不支持字体颜色，故用排名徽章标识：法甲 → 法甲 ·总进球#3。
+TTG_TOP5_LEAGUES = {"葡超": 1, "韩职": 2, "法甲": 3, "英冠": 4, "巴甲": 5}
+
+
+def ttg_rank_tag(league):
+    """联赛命中总进球前五时返回排名徽章文本，否则返回空串。"""
+    rank = TTG_TOP5_LEAGUES.get(str(league or "").strip())
+    return f" ·总进球#{rank}" if rank else ""
+
+
 def load_today_predictions(today_str):
     """读取今日分析 CSV，组装每场预测（摘要版）"""
     path = find_file("竞彩分析_", today_str, "csv")
@@ -71,7 +83,7 @@ def load_today_predictions(today_str):
         crs = r.get("比分推荐", "")
 
         lines = [
-            f"**{num} {league}**　{matchup}",
+            f"**{num} {league}{ttg_rank_tag(league)}**　{matchup}",
             f"⏰ {kickoff_short}　信心 {conf}/10",
         ]
         if pconf:
@@ -130,7 +142,7 @@ def build_detail_blocks(today_str):
             ("🔢 比分", r.get("比分推荐", ""), r.get("比分理由", "")),
         ]
         parts = [
-            f"**{num} {league}**　{matchup}",
+            f"**{num} {league}{ttg_rank_tag(league)}**　{matchup}",
             f"⏰ {kickoff_short}　信心 **{conf}/10**",
         ]
         if pconf:
