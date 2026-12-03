@@ -49,14 +49,21 @@ def play_conf_line(r):
 
 # 总进球命中率前五联赛（口径：阶段性分析报告_2026-12-02 §二，
 # 葡超80 / 韩职80 / 法甲79 / 英冠74 / 巴西73；CSV 联赛字段为简称，巴西甲级作“巴甲”）。
-# 飞书卡片 markdown 不支持字体颜色，故用排名徽章标识：法甲 → 法甲 ·总进球#3。
-TTG_TOP5_LEAGUES = {"葡超": 1, "韩职": 2, "法甲": 3, "英冠": 4, "巴甲": 5}
+# 飞书卡片 markdown 不支持字体颜色，故用奖牌 emoji 徽章标识：
+# 第1~3名 🥇🥈🥉，第4~5名 🏅 并带 #N 区分名次。格式：法甲 → 法甲 ·总进球🥉#3。
+TTG_TOP5_LEAGUES = {
+    "葡超": ("🥇", 1),
+    "韩职": ("🥈", 2),
+    "法甲": ("🥉", 3),
+    "英冠": ("🏅", 4),
+    "巴甲": ("🏅", 5),
+}
 
 
 def ttg_rank_tag(league):
-    """联赛命中总进球前五时返回排名徽章文本，否则返回空串。"""
-    rank = TTG_TOP5_LEAGUES.get(str(league or "").strip())
-    return f" ·总进球#{rank}" if rank else ""
+    """联赛命中总进球前五时返回奖牌徽章文本，否则返回空串。"""
+    entry = TTG_TOP5_LEAGUES.get(str(league or "").strip())
+    return f" ·总进球{entry[0]}#{entry[1]}" if entry else ""
 
 
 def load_today_predictions(today_str):
