@@ -28,6 +28,25 @@ def find_file(prefix, target_date_str, ext="csv"):
     return os.path.join(OUTPUT_DIR, files[-1]) if files else None
 
 
+# 分玩法信心列（2026-11-26 起由 analyze.py 追加在分析 CSV 尾部）→ 显示标签。
+# 胜平负/比分无独立分玩法信心，沿用场级信心指数，不在此重复显示。
+PLAY_CONF_COLUMNS = (
+    ("让球信心指数", "让球"),
+    ("总进球信心指数", "总进球"),
+    ("半全场信心指数", "半全场"),
+)
+
+
+def play_conf_line(r):
+    """从分析 CSV 取分玩法信心拼成单行文本；列缺失/为空时返回空串（不伪造、不回退场级）。"""
+    parts = []
+    for key, label in PLAY_CONF_COLUMNS:
+        v = str(r.get(key) or "").strip()
+        if v:
+            parts.append(f"{label} {v}")
+    return " · ".join(parts)
+
+
 def load_today_predictions(today_str):
     """读取今日分析 CSV，组装每场预测（摘要版）"""
     path = find_file("竞彩分析_", today_str, "csv")
@@ -44,22 +63,27 @@ def load_today_predictions(today_str):
         kickoff = r.get("开赛", "")
         kickoff_short = kickoff[5:16].replace("T", " ") if kickoff else ""
         conf = r.get("信心指数", "?")
+        pconf = play_conf_line(r)
         spf = r.get("胜平负推荐", "")
         rq = r.get("让球推荐", "")
         ttg = r.get("总进球推荐", "")
         hafu = r.get("半全场推荐", "")
         crs = r.get("比分推荐", "")
 
-        text = (
-            f"**{num} {league}**　{matchup}\n"
-            f"⏰ {kickoff_short}　信心 {conf}/10\n"
-            f"胜平负：{spf}\n"
-            f"让球：{rq}\n"
-            f"总进球：{ttg}\n"
-            f"半全场：{hafu}\n"
-            f"比分：{crs}"
-        )
-        blocks.append(text)
+        lines = [
+            f"**{num} {league}**　{matchup}",
+            f"⏰ {kickoff_short}　信心 {conf}/10",
+        ]
+        if pconf:
+            lines.append(f"分玩法信心：{pconf}")
+        lines += [
+            f"胜平负：{spf}",
+            f"让球：{rq}",
+            f"总进球：{ttg}",
+            f"半全场：{hafu}",
+            f"比分：{crs}",
+        ]
+        blocks.append("\n".join(lines))
     return blocks, len(rows)
 
 
@@ -89,6 +113,7 @@ def build_detail_blocks(today_str):
         kickoff = r.get("开赛", "")
         kickoff_short = kickoff[5:16].replace("T", " ") if kickoff else ""
         conf = r.get("信心指数", "?")
+        pconf = play_conf_line(r)
         o = odds_map.get(num, {})
 
         gl = o.get("让球数", "")
@@ -107,8 +132,10 @@ def build_detail_blocks(today_str):
         parts = [
             f"**{num} {league}**　{matchup}",
             f"⏰ {kickoff_short}　信心 **{conf}/10**",
-            f"💰 {odds_line}",
         ]
+        if pconf:
+            parts.append(f"分玩法信心：**{pconf}**")
+        parts.append(f"💰 {odds_line}")
         for name, rec, reason in plays:
             if rec:
                 parts.append(f"{name}：**{rec}**")
