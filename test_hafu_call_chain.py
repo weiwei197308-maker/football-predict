@@ -15,10 +15,9 @@ import unittest
 from datetime import date
 from unittest import mock
 
-# 影子实验（总进球/让球/半全场）默认开启，会在快照落盘后追加 json.dump 调用，
-# 干扰落盘链断言；本文件只验证正式链路，统一显式关闭。
-_SHADOW_OFF = {"DISABLE_TTG_SHADOW": "1", "DISABLE_RQ_SHADOW": "1",
-               "DISABLE_HAFU_SHADOW": "1"}
+# 影子实验（总进球/让球/半全场）已于 2026-12-03 终止、默认关闭，不会在快照落盘后
+# 追加 json.dump 调用；本文件只验证正式链路，无需额外关闭。
+_SHADOW_OFF = {}
 
 import analyze
 import lottery_rules

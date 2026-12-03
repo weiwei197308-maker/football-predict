@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""总进球独立分析影子实验（A/B/C/C2/D 组）—— 默认开启，绝不影响正式预测。
+"""总进球独立分析影子实验（A/B/C/C2/D 组）—— 已于 2026-12-03 终止，默认关闭。
 
-临时关闭方式：export DISABLE_TTG_SHADOW=1
-C2 独立判断组默认开启（每场多花 1 次 LLM 调用），临时关闭：export DISABLE_TTG_C2=1
+影子实验已终止（用户决策 2026-12-03）：默认不采集，仅在需要临时复跑时
+export ENABLE_TTG_SHADOW=1（本玩法）与 ENABLE_TTG_C2=1（C2 组）开启。
 
 分组定义：
   A 组（纯盲判）：请求体仅由白名单字段构建——编号/联赛/主客队/排名/开赛/历史数据。
@@ -12,7 +12,7 @@ C2 独立判断组默认开启（每场多花 1 次 LLM 调用），临时关闭
   C 组（正式预测）：原样记录现有正式总进球推荐，不改正式逻辑。
   C2 组（独立判断对照）：使用独立思考版 prompt 对同一场比赛再跑一遍总进球。
       与 C 组对照，检验弹性候选数 + 市场偏差经验是否能让 AI 跳出赔率复述。
-      默认开启，设置 DISABLE_TTG_C2=1 可临时关闭。
+      影子实验已终止（2026-12-03），默认关闭；临时复跑：ENABLE_TTG_C2=1。
   D 组（固定基线）：固定 ["2球","3球","4球"]。
 
 隔离约束：
@@ -105,19 +105,19 @@ INDEPENDENT_SYSTEM_PROMPT = """你是一位专业的足球比赛分析师。本�
 
 
 def shadow_enabled():
-    """影子实验开关：默认开启（不影响正式预测，任何失败仅打印不阻断）。
+    """影子实验开关：已终止，默认关闭（不影响正式预测，任何失败仅打印不阻断）。
 
-    如需临时关闭：export DISABLE_TTG_SHADOW=1
+    影子实验已于 2026-12-03 终止；如需临时复跑：export ENABLE_TTG_SHADOW=1
     """
-    return os.environ.get("DISABLE_TTG_SHADOW", "") != "1"
+    return os.environ.get("ENABLE_TTG_SHADOW", "") == "1"
 
 
 def enable_ttg_c2():
-    """C2 独立判断组开关：默认开启（每场多花 1 次 LLM 调用）。
+    """C2 独立判断组开关：已终止，默认关闭（每场多花 1 次 LLM 调用）。
 
-    如需临时关闭：export DISABLE_TTG_C2=1
+    影子实验已于 2026-12-03 终止；如需临时复跑：export ENABLE_TTG_C2=1
     """
-    return os.environ.get("DISABLE_TTG_C2", "") != "1"
+    return os.environ.get("ENABLE_TTG_C2", "") == "1"
 
 
 def canon_ttg_label(token):
@@ -449,7 +449,7 @@ def collect_shadow_record(row, history, match_data, parsed, api_key, target_date
             record["B复核"].update(状态="api_error", 错误=f"复核调用异常：{e}")
     else:
         record["B复核"].update(状态="skipped", 错误="A 组失败，无复核对象")
-    # C2 组：独立判断对照（默认开启，DISABLE_TTG_C2=1 时跳过，每场多花 1 次 LLM）
+    # C2 组：独立判断对照（影子实验已终止默认关闭，ENABLE_TTG_C2=1 临时复跑，每场多花 1 次 LLM）
     if enable_ttg_c2():
         try:
             ind_raw = call_deepseek_ttg_independent(row, history, match_data, parsed, api_key)

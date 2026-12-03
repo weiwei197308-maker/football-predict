@@ -248,28 +248,28 @@ class TestValidateIndependent(unittest.TestCase):
 
 
 class TestEnableC2(unittest.TestCase):
-    """C2 组开关逻辑：默认开，DISABLE_TTG_C2=1 时关。"""
+    """C2 组开关逻辑：影子实验已终止默认关，ENABLE_TTG_C2=1 时开。"""
 
-    def test_default_enabled(self):
+    def test_default_disabled(self):
         import os as _os
-        old = _os.environ.pop("DISABLE_TTG_C2", None)
-        try:
-            self.assertTrue(enable_ttg_c2())
-        finally:
-            if old is not None:
-                _os.environ["DISABLE_TTG_C2"] = old
-
-    def test_disabled_when_set(self):
-        import os as _os
-        old = _os.environ.get("DISABLE_TTG_C2")
-        _os.environ["DISABLE_TTG_C2"] = "1"
+        old = _os.environ.pop("ENABLE_TTG_C2", None)
         try:
             self.assertFalse(enable_ttg_c2())
         finally:
+            if old is not None:
+                _os.environ["ENABLE_TTG_C2"] = old
+
+    def test_enabled_when_set(self):
+        import os as _os
+        old = _os.environ.get("ENABLE_TTG_C2")
+        _os.environ["ENABLE_TTG_C2"] = "1"
+        try:
+            self.assertTrue(enable_ttg_c2())
+        finally:
             if old is None:
-                _os.environ.pop("DISABLE_TTG_C2", None)
+                _os.environ.pop("ENABLE_TTG_C2", None)
             else:
-                _os.environ["DISABLE_TTG_C2"] = old
+                _os.environ["ENABLE_TTG_C2"] = old
 
 
 class TestMarketTop3(unittest.TestCase):
@@ -287,15 +287,15 @@ class TestMarketTop3(unittest.TestCase):
 
 
 class TestShadowSwitch(unittest.TestCase):
-    def test_default_on(self):
-        """默认开启，除非显式 DISABLE_TTG_SHADOW=1。"""
+    def test_default_off(self):
+        """影子实验已终止，默认关闭，除非显式 ENABLE_TTG_SHADOW=1。"""
         with patch.dict(os.environ, {}, clear=False):
-            os.environ.pop("DISABLE_TTG_SHADOW", None)
-            self.assertTrue(ttg_shadow.shadow_enabled())
-
-    def test_off_via_disable(self):
-        with patch.dict(os.environ, {"DISABLE_TTG_SHADOW": "1"}):
+            os.environ.pop("ENABLE_TTG_SHADOW", None)
             self.assertFalse(ttg_shadow.shadow_enabled())
+
+    def test_on_via_enable(self):
+        with patch.dict(os.environ, {"ENABLE_TTG_SHADOW": "1"}):
+            self.assertTrue(ttg_shadow.shadow_enabled())
 
 
 class TestCollectRecord(unittest.TestCase):

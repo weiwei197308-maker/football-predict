@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""让球胜平负独立分析影子实验（A/B/C/D + 市场组）—— 默认开启，绝不影响正式预测。
+"""让球胜平负独立分析影子实验（A/B/C/D + 市场组）—— 已于 2026-12-03 终止，默认关闭。
 
-临时关闭方式：export DISABLE_RQ_SHADOW=1
+影子实验已终止（用户决策 2026-12-03）：默认不采集，仅在需要临时复跑时
+export ENABLE_RQ_SHADOW=1 开启。
 
 分组定义：
   A 组（纯盲判）：请求体仅由白名单字段构建——编号/联赛/主客队/排名/开赛/历史数据/
@@ -96,11 +97,11 @@ REVIEW_SYSTEM_PROMPT = """你是一位专业的足球比赛分析师。本任务
 
 
 def shadow_enabled():
-    """影子实验开关：默认开启（不影响正式预测，任何失败仅打印不阻断）。
+    """影子实验开关：已终止，默认关闭（不影响正式预测，任何失败仅打印不阻断）。
 
-    如需临时关闭：export DISABLE_RQ_SHADOW=1
+    影子实验已于 2026-12-03 终止；如需临时复跑：export ENABLE_RQ_SHADOW=1
     """
-    return os.environ.get("DISABLE_RQ_SHADOW", "") != "1"
+    return os.environ.get("ENABLE_RQ_SHADOW", "") == "1"
 
 
 def canon_rq_direction(token):

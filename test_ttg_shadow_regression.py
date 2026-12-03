@@ -103,11 +103,13 @@ def run_main_in_tmp(dispatcher, shadow_on=False):
         for r in ROWS:
             w.writerow(r)
 
-    # 本文件只做总进球影子的 golden 回归；让球/半全场影子默认开启，
-    # 这里显式关闭以保持「影子关闭→无额外 API 调用」的调用数断言语义。
-    env = {"DISABLE_RQ_SHADOW": "1", "DISABLE_HAFU_SHADOW": "1"}
-    if not shadow_on:
-        env["DISABLE_TTG_SHADOW"] = "1"
+    # 本文件只做总进球影子的 golden 回归；影子实验已于 2026-12-03 终止、默认关闭，
+    # 让球/半全场影子保持默认关闭以维持「影子关闭→无额外 API 调用」的调用数断言语义；
+    # shadow_on=True 时显式开启总进球影子与 C2 组（golden 基准含 C2 调用）。
+    env = {}
+    if shadow_on:
+        env["ENABLE_TTG_SHADOW"] = "1"
+        env["ENABLE_TTG_C2"] = "1"
     env["DEEPSEEK_API_KEY"] = API_KEY  # 仅供格式校验，mock 拦截不会真实请求
     old_cwd = os.getcwd()
     os.chdir(tmp)
@@ -116,8 +118,9 @@ def run_main_in_tmp(dispatcher, shadow_on=False):
              patch("analyze.build_history_for_match", return_value=HISTORY), \
              patch("analyze.date", FakeDate), \
              patch.dict(os.environ, env, clear=False):
-            if shadow_on:
-                os.environ.pop("DISABLE_TTG_SHADOW", None)
+            if not shadow_on:
+                os.environ.pop("ENABLE_TTG_SHADOW", None)
+                os.environ.pop("ENABLE_TTG_C2", None)
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 analyze.main()
