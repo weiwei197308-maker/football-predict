@@ -94,6 +94,17 @@ echo "=============================================="
 echo ""
 
 run_step "[1/6] 获取今日赛程..." $PYTHON get_matches.py
+
+# 历史数据缓存：可选增强步骤。失败只告警并继续，不进入 FAILED_STEPS，不影响退出码汇总。
+# analyze.py 会先查该缓存，未命中的场次再走 goal-api 实时兜底或降级为空历史。
+echo "▶ [1.5/6] 生成历史数据缓存（失败不影响分析）..."
+if $PYTHON history_fetch.py; then
+    echo "✅ 历史数据缓存完成"
+else
+    echo "⚠️ 历史数据缓存失败，继续分析（将退回 goal 实时兜底或空历史）"
+fi
+echo ""
+
 run_step "[2/6] AI 五大玩法分析（可能要等2-3分钟）..." $PYTHON analyze.py
 run_step "[3/6] 生成格式化报告..." $PYTHON generate_report.py
 run_step "[4/6] 复盘昨日比赛（$YESTERDAY）..." $PYTHON review.py "$YESTERDAY"

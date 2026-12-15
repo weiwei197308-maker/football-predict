@@ -7,7 +7,7 @@ import re
 import copy
 from datetime import date
 
-from football_history import build_history_for_match
+from history_provider import build_history_for_match
 
 # 总进球影子实验（A/B/C/D 组）：默认关闭；导入失败绝不阻断正式预测。
 try:

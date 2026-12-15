@@ -1,0 +1,311 @@
+﻿中文队名,出现次数,涉及联赛,英文名,对照场次,体彩三字码,goal队名,goal_team_id,goal联赛,状态,依据,备注
+利物浦,7,"英超(5),欧冠(2)",Liverpool,1,LIV,Liverpool,cmr7hvad33yp7rx06q6tlbmde,英超(39),已确认,上一轮同场英文证据,
+多特蒙德,7,"德甲(4),欧冠(2),德国杯(1)",Dortmund,1,DOR,Borussia Dortmund,cmr79jabe03zfrx061s6b1xiw,德甲(78),已确认,上一轮同场英文证据,goal名Borussia Dortmund 名称差异
+曼彻斯特城,7,"英超(5),欧冠(2)",Manchester City,1,MNC,Manchester City,cmr7fpx0e2ybgrx06dajtxqc1,英超(39),已确认,上一轮同场英文证据,
+曼彻斯特联,7,"英超(5),欧冠(2)",Manchester Utd,1,MNU,Manchester United,cmr7fp1wp2n8yrx061vxmb1a5,英超(39),已确认,上一轮同场英文证据,goal名Manchester United 名称差异
+桑德兰,7,"英超(5),欧罗巴(2)",Sunderland,1,SUN,Sunderland,cmr7hvavf3yuprx06temiqo1m,英超(39),已确认,上一轮同场英文证据,
+水晶宫,7,"英超(5),欧罗巴(2)",Crystal Palace,1,CRY,Crystal Palace,cmr7hvad43yp8rx06hrv9xvja,英超(39),已确认,上一轮同场英文证据,
+阿斯顿维拉,7,"英超(5),欧冠(2)",Aston Villa,1,ASV,Aston Villa,cmr7hvawd3yvgrx06qjdxxr4v,英超(39),已确认,上一轮同场英文证据,
+马德里竞技,7,"西甲(5),欧冠(2)",,0,ATM,Atlético de Madrid,cmr7fp1we2n8rrx066zdyo70w,西甲(140),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 ATM 唯一命中，缺同场英文证据；v2:三字码唯一
+AC米兰,6,"意甲(4),欧罗巴(2)",,0,ACM,Milan,cmr7fp1wj2n8trx061joikfn8,,已确认,译名核验,近30天无同场英文记录; 已在 意甲 名单内检索，无子序列命中；v2:译名核验
+伯恩茅斯,6,"英超(4),欧罗巴(2)",Bournemouth,1,BOU,AFC Bournemouth,cmr7hvavx3yv2rx06nfvmg7e0,英超(39),已确认,上一轮同场英文证据,goal名AFC Bournemouth 名称差异
+国际米兰,6,"意甲(3),欧冠(2),意大利杯(1)",,0,INM,Internazionale,cmr7fp1wj2n8urx061yv6ov5t,,已确认,译名核验,近30天无同场英文记录; 已在 意甲 名单内检索，无子序列命中；另有联赛无goal id: 意大利杯；v2:译名核验
+拜仁慕尼黑,6,"德甲(4),欧冠(2)",,0,BMN,Bayern München,cmr79jab703zerx06eqilba4s,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Bayern München, Borussia Dortmund, Werder Bremen；v2:译名核验"
+科莫,6,"意甲(4),欧冠(2)",Como,1,CMO,Como,cmr7m6brl5t30rx06i2fz3gmw,意甲(135),已确认,上一轮同场英文证据,
+莱比锡红牛,6,"德甲(3),欧冠(2),德国杯(1)",RB Leipzig,1,RBL,RB Leipzig,cmr79jabm03zmrx06phgewkx5,德甲(78),已确认,上一轮同场英文证据,
+阿森纳,6,"英超(5),欧冠(1)",,0,ARS,Arsenal FC,cmr7foowe2kf3rx06u6eu3rhl,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Arsenal FC, Nottingham Forest, Wolverhampton Wanderers；v2:三字码唯一"
+霍芬海姆,6,"德甲(4),欧罗巴(2)",Hoffenheim,1,HOF,Hoffenheim,cmr79jabo03zorx06atqgohi7,德甲(78),已确认,上一轮同场英文证据,
+伊普斯维奇,5,英超(5),Ipswich,1,IPS,Ipswich Town,cmr7huvom3t6vrx06c9cpxs1a,英超(39),已确认,上一轮同场英文证据,goal名Ipswich Town 名称差异
+切尔西,5,英超(5),Chelsea,1,CHE,Chelsea,cmr7hvau13ytjrx06vg1zv4ib,英超(39),已确认,上一轮同场英文证据,
+利兹联,5,英超(5),Leeds,1,LEE,Leeds United,cmr7hvaub3ytrrx0630woiniv,英超(39),已确认,上一轮同场英文证据,goal名Leeds United 名称差异
+富勒姆,5,英超(5),Fulham,1,FUL,Fulham,cmr7hvaw63yvarx06ut7n85z0,英超(39),已确认,上一轮同场英文证据,
+尤文图斯,5,"意甲(4),意大利杯(1)",Juventus,1,JUV,Juventus FC,cmr7dko62210erx06fgyh2kp2,意甲(135),已确认,上一轮同场英文证据,goal名Juventus FC 名称差异
+巴塞罗那,5,"西甲(3),欧冠(2)",Barcelona,1,BAR,Barcelona,cmr7m55u15efyrx06ndeg0510,西甲(140),已确认,上一轮同场英文证据,
+布伦特福德,5,英超(5),,0,BRN,Brentford,cmr7hvaw93yvcrx06dt8w50gk,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: AFC Bournemouth, Brentford, Brighton & Hove Albion 等4个；v2:译名核验"
+弗赖堡,5,"德甲(4),欧协联(1)",Freiburg,1,FRE,Freiburg,cmr79jabl03zlrx06occma6qh,德甲(78),已确认,上一轮同场英文证据,
+托特纳姆热刺,5,英超(5),Tottenham,2,TOT,Tottenham Hotspur,cmr7fp1wl2n8vrx06vpqq7nfg,英超(39),已确认,上一轮同场英文证据,goal名Tottenham Hotspur 名称差异
+斯图加特,5,"德甲(3),欧冠(2)",,0,STU,Stuttgart,cmr79jabg03zhrx06z7qf1z8v,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Borussia Dortmund, St. Pauli, Stuttgart；v2:三字码紧凑"
+法兰克福,5,"德甲(4),德国杯(1)",Eintracht Frankfurt,1,FRT,Eintracht Frankfurt,cmr79jabj03zjrx06nu74ehg2,德甲(78),已确认,上一轮同场英文证据,
+皇家贝蒂斯,5,"西甲(3),欧冠(2)",,0,RBT,Real Betis,cmr7m55uo5eg8rx06hlsjolr6,西甲(140),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 RBT 唯一命中，缺同场英文证据；v2:三字码唯一
+罗马,5,"意甲(3),欧冠(2)",,0,ROM,Roma,cmr7m6brt5t37rx06ixsgl3rc,意甲(135),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 ROM 唯一命中，缺同场英文证据；v2:三字码唯一
+考文垂,5,英超(5),Coventry,1,COV,Coventry City,cmr7huvou3t70rx060qqsehz2,英超(39),已确认,上一轮同场英文证据,goal名Coventry City 名称差异
+乌迪内斯,4,意甲(4),Udinese,1,UDI,Udinese,cmr7m6br95t2qrx068uc0kscj,意甲(135),已确认,上一轮同场英文证据,
+佛罗伦萨,4,意甲(4),,0,FIO,Fiorentina,cmr7fp1wq2n8zrx0609jpw8nd,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Fiorentina, Frosinone；v2:三字码紧凑"
+全北现代,4,"亚冠精英(2),韩职(2)",,0,JBM,Jeonbuk Motors,cmr7qg56d7h8hrx06wmkga4ef,韩职(292),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 JBM 唯一命中，缺同场英文证据；v2:三字码唯一
+勒沃库森,4,"欧罗巴(2),德甲(1),德国杯(1)",,0,LEV,Bayer Leverkusen,cmr79jabn03znrx06961yek1a,德甲(78),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 LEV 唯一命中，缺同场英文证据；v2:三字码唯一
+博洛尼亚,4,意甲(4),Bologna,1,BOG,Bologna,cmr7m6brn5t32rx06bh9mmll4,意甲(135),已确认,上一轮同场英文证据,
+卡利亚里,4,意甲(4),Cagliari,1,CAG,Cagliari,cmr7m6brj5t2zrx06s0vpbwfi,意甲(135),已确认,上一轮同场英文证据,
+埃尔切,4,西甲(4),,0,CFE,Elche,cmr7m55u95eg2rx06mp83a95a,,已确认,译名核验,近30天无同场英文记录; 已在 西甲 名单内检索，无子序列命中；v2:译名核验
+埃尔沃斯堡,4,德甲(4),Elversberg,1,ELV,Elversberg,cmr79j1u000yxrx06qeui3ibj,德甲(78),已确认,上一轮同场英文证据,
+埃弗顿,4,英超(4),,0,EVE,Everton,cmr7hvaw43yv8rx0660amc6is,英超(39),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 EVE 唯一命中，缺同场英文证据；v2:三字码唯一
+大阪钢巴,4,"日职(2),亚冠精英(2)",,0,GAB,Gamba Osaka,cmr7bfble16ejrx06xd78etld,日职(98),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 GAB 唯一命中，缺同场英文证据；v2:三字码唯一
+奥格斯堡,4,德甲(4),Augsburg,1,AUG,Augsburg,cmr79jabh03zirx06g3efkze7,德甲(78),已确认,上一轮同场英文证据,
+威尼斯,4,意甲(4),,0,VEZ,Venezia,cmr7m6bx75t4srx06lw7rpf4p,意甲(135),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 VEZ 唯一命中，缺同场英文证据；v2:三字码唯一
+巴黎圣日尔曼,4,"欧冠(2),法甲(2)",,0,PSG,PSG,cmr7oa1gr6g19rx06g1miy6jr,法甲(61),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 PSG 唯一命中，缺同场英文证据；v2:三字码唯一
+帕尔梅拉斯,4,"杯赛(2),解放者杯(1),巴西杯(1)",,0,PAE,Palmeiras,cmr7ben6a0y4arx0610b6e5ed,,已确认,译名核验,"近30天无同场英文记录; goal无此联赛id: 解放者杯,巴西杯,杯赛；v2:译名核验"
+帕尔马,4,意甲(4),,0,PAR,Parma,cmr7m6brh5t2xrx061j6yk7qx,意甲(135),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 PAR 唯一命中，缺同场英文证据；v2:三字码唯一
+弗洛西诺内,4,意甲(4),,0,FSN,Frosinone,cmr7m6bwl5t4hrx06k2m8r0t7,意甲(135),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 FSN 唯一命中，缺同场英文证据；v2:三字码唯一
+汉堡,4,德甲(4),Hamburger SV,1,HSV,Hamburger SV,cmr79jabt03zrrx06jei6hwug,德甲(78),已确认,上一轮同场英文证据,
+沙尔克04,4,德甲(4),,0,SCH,Schalke 04,cmr79j1tx00yvrx06zz1xla9h,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Borussia M'gladbach, Schalke 04；v2:三字码唯一"
+波尔图,4,"欧冠(2),葡超(2)",,0,POT,Porto,cmr7upbul8vobrx06j8bdlukj,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Porto, Sporting Braga, Sporting CP；v2:三字码唯一"
+热那亚,4,"意甲(3),意大利杯(1)",Genoa,1,GNA,Genoa,cmr7m6brb5t2srx06d3gaq3jw,意甲(135),已确认,上一轮同场英文证据,
+科隆,4,"德甲(3),德国杯(1)",,0,COL,Köln,cmr79jabf03zgrx06blcl9jom,,已确认,译名核验,近30天无同场英文记录; 已在 德甲 名单内检索，无子序列命中；另有联赛无goal id: 德国杯；v2:译名核验
+纽卡斯尔联,4,英超(4),,0,NEW,Newcastle United,cmr7fpx0g2ybhrx06qvp1kldr,英超(39),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 NEW 唯一命中，缺同场英文证据；v2:三字码唯一
+美因茨,4,德甲(4),Mainz,1,MAZ,Mainz 05,cmr79jabp03zprx06z98kg586,德甲(78),已确认,上一轮同场英文证据,goal名Mainz 05 名称差异
+萨索洛,4,"意甲(3),意大利杯(1)",Sassuolo,1,SSL,Sassuolo,cmr7m6brf5t2vrx06qg58pp46,意甲(135),已确认,上一轮同场英文证据,
+西班牙人,4,西甲(4),Espanyol,1,ESP,Espanyol,cmr7m55ux5egdrx06tvjp1at1,西甲(140),已确认,上一轮同场英文证据,
+诺丁汉森林,4,英超(4),Nottingham,1,NOT,Nottingham Forest,cmr7hvawf3yvhrx06187wlp66,英超(39),已确认,上一轮同场英文证据,goal名Nottingham Forest 名称差异
+赫尔城,4,英超(4),Hull,1,HUL,Hull City,cmr7huvol3t6urx06i4ajp14v,英超(39),已确认,上一轮同场英文证据,goal名Hull City 名称差异
+那不勒斯,4,"欧冠(2),意甲(2)",,0,NPL,Napoli,cmr7m6br45t2orx06ql4em344,意甲(135),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 NPL 唯一命中，缺同场英文证据；v2:三字码唯一
+里尔,4,"欧冠(2),法甲(2)",,0,LIL,Lille,cmr7oa1go6g16rx06ws7j9hiq,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Lille, Olympique Lyonnais, Olympique Marseille；v2:三字码紧凑"
+里斯本竞技,4,"欧冠(2),葡超(2)",,0,SPO,Sporting CP,cmr7upbvc8vorrx06s3awvvn9,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Sporting Braga, Sporting CP；v2:译名核验"
+里昂,4,"法甲(3),欧罗巴(1)",,0,LYO,Olympique Lyonnais,cmr7oa1fy6g0krx06hcnp5hzj,法甲(61),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 LYO 唯一命中，缺同场英文证据；v2:三字码唯一
+阿尔克马尔,4,"荷甲(2),欧罗巴(2)",AZ Alkmaar,1,AZZ,AZ,cmr7qeuoj746vrx060ebtq7lt,,已确认,译名核验,英文AZ Alkmaar在goal名单无匹配；v2:译名核验
+马赛,4,"法甲(3),欧罗巴(1)",,0,MAS,Olympique Marseille,cmr7oa1gn6g15rx06eirmdm2d,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Le Mans, Olympique Lyonnais, Olympique Marseille；v2:译名核验"
+PSV埃因霍温,3,"荷甲(2),欧冠(1)",PSV,1,PSV,PSV,cmr7qeuox746zrx06n7udaoim,荷甲(88),已确认,上一轮同场英文证据,
+云达不来梅,3,德甲(3),Werder Bremen,1,WBR,Werder Bremen,cmr79jab503zdrx060crzccos,德甲(78),已确认,上一轮同场英文证据,
+亚特兰大,3,意甲(3),,0,ATA,Atalanta,cmr7m6br15t2mrx06k2tlvofz,意甲(135),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 ATA 唯一命中，缺同场英文证据；v2:三字码唯一
+伯恩利,3,英冠(3),,0,BUR,Burnley,cmr7hvaw83yvbrx06jcvozl9w,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Blackburn Rovers, Burnley；v2:三字码紧凑"
+利勒斯特罗姆,3,挪超(3),,0,LIS,Lillestrøm,cmr7qedka6y28rx06t8ohe2d7,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 挪超；v2:译名核验
+勒芒,3,法甲(3),,0,LEM,Le Mans,cmr7oa1gk6g12rx061bvykre9,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Le Mans, Olympique Marseille；v2:三字码唯一"
+博德闪耀,3,"欧冠(2),挪超(1)",,0,BOD,Bodø / Glimt,cmr7qedkz6y2rrx067li8of8c,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 挪超；v2:译名核验
+图卢兹,3,法甲(3),,0,TOU,Toulouse,cmr7oa1gq6g18rx06nhqgyww7,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Strasbourg, Toulouse；v2:三字码唯一"
+塞维利亚,3,西甲(3),,0,SEV,Sevilla,cmr7htgw33dbdrx067ep7wdxc,西甲(140),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 SEV 唯一命中，缺同场英文证据；v2:三字码唯一
+女王公园巡游者,3,英冠(3),QPR,1,QPR,Queens Park Rangers,cmr7huvov3t71rx06t9o6lhe1,,已确认,三字码唯一,英文QPR在goal名单无匹配；v2:三字码唯一
+威廉二世,3,"荷甲(2),荷兰杯(1)",,0,WII,Willem II,cmr7qewyj74qprx064xqe9oo6,荷甲(88),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 WII 唯一命中，缺同场英文证据；v2:三字码唯一
+巴黎FC,3,法甲(3),,0,PFC,Paris FC,cmr7oa1gt6g1arx060lt9jl3g,法甲(61),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 PFC 唯一命中，缺同场英文证据；v2:三字码唯一
+布拉加,3,"葡超(2),欧协联(1)",Braga,1,BRG,Sporting Braga,cmr7upbun8vodrx06cob07gcw,欧协联(848),已确认,上一轮同场英文证据,goal名Sporting Braga 名称差异
+帕德博恩,3,德甲(3),,0,PAD,Paderborn,cmr79j1ug00z3rx06c9qy47kz,德甲(78),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 PAD 唯一命中，缺同场英文证据；v2:三字码唯一
+广岛三箭,3,日职(3),,0,SAN,Sanfrecce Hiroshima,cmr7be2rf0qm1rx06ri05xbx2,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Kashima Antlers, Kawasaki Frontale, Kyoto Sanga 等4个；v2:译名核验"
+拉科鲁尼亚,3,西甲(3),,0,DEP,Deportivo de La Coruña,cmr7m55r25ee5rx06izw186sh,西甲(140),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 DEP 唯一命中，缺同场英文证据；v2:三字码唯一
+拉齐奥,3,意甲(3),,0,LAZ,Lazio,cmr7m6brr5t35rx06m7ihlkd8,意甲(135),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 LAZ 唯一命中，缺同场英文证据；v2:三字码唯一
+斯托克城,3,英冠(3),,0,STO,Stoke City,cmr7huvox3t72rx06g3wylqfm,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Bristol City, Ipswich Town, Preston North End 等6个；v2:三字码紧凑"
+本菲卡,3,"葡超(2),欧罗巴(1)",Benfica,1,BEN,Benfica,cmr7fp1ws2n91rx06cfrjcs0s,欧罗巴(3),已确认,上一轮同场英文证据,
+柏林联合,3,德甲(3),Union Berlin,1,UBL,Union Berlin,cmr79jabk03zkrx06rddkkrlt,德甲(78),已确认,上一轮同场英文证据,
+格罗宁根,3,荷甲(3),,0,FCG,Groningen,cmr7qeupd7476rx06cdrx3on7,,已确认,译名核验,近30天无同场英文记录; 已在 荷甲 名单内检索，无子序列命中；v2:译名核验
+格雷米奥,3,"巴甲(2),巴西杯(1)",,0,GRM,Grêmio,cmr7benh00ye6rx06yu274ezj,,已确认,三字码唯一,"近30天无同场英文记录; goal无此联赛id: 巴甲,巴西杯；v2:三字码唯一"
+桑坦德竞技,3,西甲(3),Racing Santander,1,RAS,Racing de Santander,cmr7m55rl5eejrx062tzrza9u,西甲(140),已确认,上一轮同场英文证据,goal名Racing de Santander 名称差异
+比利亚雷亚尔,3,"欧冠(2),西甲(1)",Villarreal,1,VIL,Villarreal,cmr7m55u85eg1rx06wsvtxyr5,西甲(140),已确认,上一轮同场英文证据,
+特温特,3,"荷甲(2),欧协联(1)",,0,FCT,Twente,cmr7qeuov746yrx06wkm57hhw,,已确认,译名核验,近30天无同场英文记录; 已在 荷甲 名单内检索，无子序列命中；v2:译名核验
+维京,3,"欧冠(2),挪超(1)",,0,VIK,Viking,cmr7qedl26y2trx06nvff2rj6,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 挪超；v2:三字码唯一
+维戈塞尔塔,3,"欧罗巴(2),西甲(1)",Celta Vigo,1,CVO,Celta de Vigo,cmr7m55ur5eg9rx06xsiwmt0q,欧罗巴(3),已确认,上一轮同场英文证据,goal名Celta de Vigo 名称差异
+莱万特,3,西甲(3),,0,LVT,Levante,cmr7m55un5eg7rx069xmc3fml,西甲(140),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 LVT 唯一命中，缺同场英文证据；v2:三字码唯一
+蒙扎,3,意甲(3),Monza,1,MOZ,Monza,cmr7m6bw45t4drx061pcwz8f7,意甲(135),已确认,上一轮同场英文证据,
+西悉尼漫步者,3,澳超(3),,0,WSW,Western Sydney Wanderers,cmr79kq8i0mv0rx068z4gvlxv,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 澳超；v2:三字码唯一
+费耶诺德,3,"欧冠(2),荷甲(1)",,0,FEY,Feyenoord,cmr7qeuoo746xrx06gpaowm5g,荷甲(88),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 FEY 唯一命中，缺同场英文证据；v2:三字码唯一
+门兴格拉德巴赫,3,德甲(3),B. Monchengladbach,1,MGB,Borussia M'gladbach,cmr79jab403zcrx067rkbohyz,,已确认,三字码唯一,英文B. Monchengladbach在goal名单无匹配；v2:三字码唯一
+阿德莱德联,3,"澳超(2),亚冠乙(1)",,0,ADL,Adelaide United FC,cmr79kq8j0mv1rx063nao9zco,,已确认,三字码唯一,"近30天无同场英文记录; goal无此联赛id: 澳超,亚冠乙；v2:三字码唯一"
+鹿岛鹿角,3,"日职(2),亚冠精英(1)",,0,KAS,Kashima Antlers,cmril1t2xg6zxs107p308oato,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Kashima Antlers, Kashiwa Reysol, Kawasaki Frontale 等4个；v2:译名核验"
+LASK林茨,2,欧冠(2),,0,LNZ,LASK,cmr7hu9t63l1jrx06d0t9rema,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+上海海港,2,亚冠精英(2),,0,SSP,Shanghai Port,cmr7be2o10ql2rx06z74snoly,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 亚冠精英；v2:译名核验
+东京绿茵,2,日职(2),,0,TOK,Tokyo Verdy,cmril1t4kg70vs1074l2cphu9,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Mito Hollyhock, Tokyo, Tokyo Verdy；v2:译名核验"
+中央海岸水手,2,澳超(2),,0,CCM,Central Coast Mariners,cmr79kq8h0muzrx06wb5qbftq,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 澳超；v2:三字码唯一
+仁川联,2,韩职(2),,0,ICN,Incheon United,cmr7qg5647h8arx0621yee2bh,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Gimcheon Sangmu, Incheon United；v2:三字码唯一"
+冈山绿雉,2,日职(2),,0,OKY,Fagiano Okayama,cmril1t4ag70rs1070udvddx3,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Fagiano Okayama, Tokyo, Tokyo Verdy；v2:三字码唯一"
+前进之鹰,2,荷甲(2),,0,GAE,Go Ahead Eagles,cmr7qeupn747crx06vq96wt7k,荷甲(88),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 GAE 唯一命中，缺同场英文证据；v2:三字码唯一
+加拉塔萨雷,2,欧冠(2),,0,GAL,Galatasaray,cmri0ey53b6kulb07e541svio,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+南安普敦,2,英冠(2),,0,SOU,Southampton,cmr7huvod3t6orx06wm2e3hxa,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Middlesbrough, Portsmouth, Southampton；v2:三字码唯一"
+博塔弗戈,2,巴甲(2),,0,BOF,Botafogo,cmr7ben5m0y43rx06pmf8edg9,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 巴甲；v2:三字码唯一
+卡萨皮亚,2,葡超(2),,0,CAP,Casa Pia,cmr7upbuw8vohrx06se9clq3j,葡超(94),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 CAP 唯一命中，缺同场英文证据；v2:三字码唯一
+吉维森特,2,葡超(2),,0,GIV,Gil Vicente,cmr7upbv78voorx06c3m4r84e,葡超(94),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 GIV 唯一命中，缺同场英文证据；v2:三字码唯一
+圣保罗,2,巴甲(2),,0,SAP,São Paulo,cmr7bengq0ye1rx06j8mkrj7t,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 巴甲；v2:三字码唯一
+圣克拉拉,2,葡超(2),,0,STC,Santa Clara,cmr7upbuu8vogrx06o4o5ql4a,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Santa Clara, Sporting CP；v2:译名核验"
+坎布尔,2,荷甲(2),,0,CBU,Cambuur,cmr7qewzn74rirx06ahqv6mn7,荷甲(88),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 CBU 唯一命中，缺同场英文证据；v2:三字码唯一
+墨尔本城,2,澳超(2),,0,MBH,Melbourne City FC,cmr79kq8e0muxrx065iu7fej5,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 澳超；v2:译名核验
+墨尔本胜利,2,澳超(2),,0,MBV,Melbourne Victory,cmr79kq870musrx06mhlq4l3l,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 澳超；v2:三字码唯一
+奈梅亨,2,"荷甲(1),欧罗巴(1)",Nijmegen,1,NEC,NEC,cmr7qeupe7477rx06mbrqqde9,,已确认,三字码唯一,英文Nijmegen在goal名单无匹配；v2:三字码唯一
+奥萨苏纳,2,西甲(2),,0,OSA,Osasuna,cmr7m55ty5efxrx06jrlg7ghy,西甲(140),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 OSA 唯一命中，缺同场英文证据；v2:三字码唯一
+川崎前锋,2,日职(2),,0,KAW,Kawasaki Frontale,cmr7be2nq0qkwrx06zxbqr5ux,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Kashiwa Reysol, Kawasaki Frontale；v2:三字码紧凑"
+巴伦西亚,2,西甲(2),,0,VCA,Valencia,cmr7m55u55eg0rx062cv0y7sr,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Deportivo de La Coruña, Rayo Vallecano, Valencia；v2:译名核验"
+布拉格斯拉维亚,2,欧冠(2),,0,SLA,Slavia Praha,cmri4pzegddctlb07j7xenzfd,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+布莱克本,2,英冠(2),,0,BLA,Blackburn Rovers,cmr7huvop3t6xrx06ca4dbznq,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Blackburn Rovers, Bolton Wanderers；v2:三字码紧凑"
+布里斯班狮吼,2,澳超(2),,0,QLR,Brisbane Roar FC,cmr79kq8c0muvrx06f5iinny9,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 澳超；v2:译名核验
+布鲁日,2,欧冠(2),,0,BRU,Club Brugge,cmri4ql11dmzulb07v3q9pnmj,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+悉尼FC,2,澳超(2),,0,SYD,Sydney,cmr79kq8a0muurx06rh92r99k,,已确认,三字码紧凑,近30天无同场英文记录; goal无此联赛id: 澳超；v2:三字码紧凑
+摩纳哥,2,法甲(2),,0,MON,Monaco,cmr7oa1fz6g0lrx0652jsbp0f,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Monaco, Olympique Lyonnais；v2:三字码唯一"
+摩雷伦斯,2,葡超(2),,0,MOR,Moreirense,cmr7upbv98voprx06azg3r83w,葡超(94),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 MOR 唯一命中，缺同场英文证据；v2:三字码唯一
+朗斯,2,欧冠(2),,0,LEN,Lens,cmr7oa1g86g0srx06rgl26fqf,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+格拉茨风暴,2,欧罗巴(2),,0,SGZ,Sturm Graz,cmr7hu9su3l1drx06k3rb54dt,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+欧塞尔,2,法甲(2),,0,AUX,Auxerre,cmr7oa1fm6g0arx06xis3r3jt,法甲(61),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 AUX 唯一命中，缺同场英文证据；v2:三字码唯一
+比亚韦斯托克,2,欧罗巴(2),,0,JAB,Jagiellonia Białystok,cmri4pc2wd2ltlb07syyasg07,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+比勒费尔德,2,德乙(2),,0,BIE,Arminia Bielefeld,cmr79j1ub00z1rx06y2lu9uvq,德乙(79),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 BIE 唯一命中，缺同场英文证据；v2:三字码唯一
+比尔森,2,欧罗巴(2),,0,VKP,Viktoria Plzeň,cmri0gk76br4ylb07lvabg3a0,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+毕尔巴鄂竞技,2,西甲(2),,0,BIL,Athletic Club,cmr7foowh2kf5rx06io24hby5,,已确认,译名核验,近30天无同场英文记录; 已在 西甲 名单内检索，无子序列命中；v2:译名核验
+洛里昂,2,法甲(2),,0,LOR,Lorient,cmr7oa1fu6g0hrx066ymc56f8,法甲(61),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 LOR 唯一命中，缺同场英文证据；v2:三字码唯一
+海伦芬,2,荷甲(2),,0,HEE,Heerenveen,cmr7qeupi7479rx0630dz5jmu,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Go Ahead Eagles, Heerenveen, Heracles；v2:三字码紧凑"
+清水鼓动,2,日职(2),,0,SHI,Shimizu S-Pulse,cmril1t2hg6zms107to9k8er0,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Kashima Antlers, Kashiwa Reysol, Sanfrecce Hiroshima 等4个；v2:三字码紧凑"
+特鲁瓦,2,法甲(2),,0,TRO,Troyes,cmr7oa1fn6g0brx06pws43dsd,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Strasbourg, Troyes；v2:三字码唯一"
+珀斯光荣,2,澳超(2),,0,PFG,Perth Glory,cmr79kq890mutrx066681bmoh,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 澳超；v2:译名核验
+町田泽维亚,2,日职(2),,0,MCZ,Machida Zelvia,cmr7be2rg0qm2rx06szv7mrgf,日职(98),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 MCZ 唯一命中，缺同场英文证据；v2:三字码唯一
+登博思,2,"荷乙(1),荷兰杯(1)",,0,DBH,Den Bosch,cmr7qewzx74rprx06rs193zau,,已确认,三字码唯一,"近30天无同场英文记录; goal无此联赛id: 荷乙,荷兰杯；v2:三字码唯一"
+皇家社会,2,"西甲(1),欧罗巴(1)",Real Sociedad,1,RSO,Real Sociedad,cmr7m55u35efzrx06wfbx1eip,西甲(140),已确认,上一轮同场英文证据,
+磐田喜悦,2,日乙(2),,0,JUB,Júbilo Iwata,cmril1t42g70ns107sdleox7d,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 日乙；v2:三字码唯一
+神户胜利船,2,日职(2),,0,VIS,Vissel Kobe,cmr7be2td0qnirx06ukhlcqq4,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Avispa Fukuoka, Vissel Kobe；v2:三字码唯一"
+科林蒂安,2,巴甲(2),,0,COR,Corinthians,cmr7ben6q0y4erx064ahwwdo4,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 巴甲；v2:译名核验
+米尔沃尔,2,英冠(2),Millwall,1,MIL,Millwall,cmr7huvoy3t73rx06x9mjgow4,英冠(40),已确认,上一轮同场英文证据,
+索肖,2,法乙(2),Sochaux,1,SOC,Sochaux,cmr7oa6kv6hzcrx06rdithc6q,法乙(62),已确认,上一轮同场英文证据,
+纽伦堡,2,德乙(2),,0,NUR,Nürnberg,cmr79j1uo00z7rx06t8wmqerk,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Fortuna Düsseldorf, Nürnberg, Preußen Münster；v2:三字码紧凑"
+芬洛,2,荷乙(2),,0,VNL,VVV,cmr7qewz974rarx06q1lmgb40,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 荷乙；v2:译名核验
+莫尔德,2,挪超(2),,0,MOE,Molde,cmr7qedkt6y2mrx06sn2uqlq3,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 挪超；v2:三字码唯一
+萨巴赫,2,欧冠(2),,0,SBH,Sabah,cmri0gkbgbr6mlb07s324klf3,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+谢菲尔德联,2,英冠(2),,0,SHE,Sheffield United,cmr7huvog3t6qrx06ka0l592y,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Preston North End, Sheffield United, Sheffield Wednesday 等4个；v2:译名核验"
+赫塔费,2,西甲(2),,0,GET,Getafe,cmr7m55uu5egbrx06gqjyy1mg,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Getafe, Racing de Santander；v2:三字码唯一"
+都灵,2,意甲(2),,0,ACT,Torino,cmr7m6bra5t2rrx06d2ou01f2,,已确认,译名核验,近30天无同场英文记录; 已在 意甲 名单内检索，无子序列命中；v2:译名核验
+阿拉维斯,2,西甲(2),,0,ALS,Alavés,cmr7m55ue5eg4rx06vdyle9qd,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Alavés, Real Betis, Real Sociedad；v2:三字码唯一"
+雅典AEK,2,欧冠(2),,0,AEK,AEK Athens,cmrib5shdfmxalb07sx4orfri,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+雷恩,2,"欧罗巴(1),法甲(1)",,0,REN,Rennes,cmr7oa1gp6g17rx066jlbscz7,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Lorient, Rennes；v2:三字码唯一"
+马格德堡,2,德乙(2),,0,MAG,Magdeburg,cmr79j1uj00z5rx06morpp711,德乙(79),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 MAG 唯一命中，缺同场英文证据；v2:三字码唯一
+鹿特丹斯巴达,2,荷甲(2),Sparta Rotterdam,1,SPR,Sparta Rotterdam,cmr7qeup07470rx0672uw8o9m,荷甲(88),已确认,上一轮同场英文证据,
+麦克阿瑟FC,2,澳超(2),,0,MCF,Macarthur FC,cmr79kq8d0muwrx06zpez4ngw,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 澳超；v2:译名核验
+IFK哥德堡,1,瑞超(1),,0,GOT,IFK Göteborg,cmr7fq4h7315brx06atnpj6ww,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 瑞超；v2:三字码唯一
+SBV精英,1,荷兰杯(1),,0,EXE,Excelsior,cmr7qeup47471rx06lcqxsuw9,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 荷兰杯；v2:译名核验
+上海申花,1,亚冠乙(1),,0,FSH,Shanghai Shenhua,cmr7be2sa0qmhrx06wdvc604g,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 亚冠乙；v2:译名核验
+东京FC,1,日职(1),,0,FCO,Tokyo,cmril1r9rg5yus107g34hsm6u,日职(98),已确认,译名核验,近30天无同场英文记录; 仅三字码 FCO 唯一命中，缺同场英文证据；v2:译名核验
+中国,1,国际赛(1),,0,CHN,China PR,cmr7be1jn0q96rx0664l0an2x,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 国际赛；v2:译名核验
+丹麦,1,欧国联(1),,0,DEN,Denmark,cmri0gl8bbrdglb072l6keh0z,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+乌德勒支,1,荷甲(1),,0,UTR,Utrecht,cmr7qeup97474rx06q50jwzzc,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Fortuna Sittard, Utrecht；v2:三字码唯一"
+亚美尼亚,1,欧国联(1),,0,ARM,Armenia,cmri0gldhbreylb07zkt5ttjp,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+伍尔弗汉普顿,1,英冠(1),,0,WLV,Wolverhampton Wanderers,cmr7fpx0j2ybirx06qiaje9dw,英冠(40),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 WLV 唯一命中，缺同场英文证据；v2:三字码唯一
+佐加顿斯,1,瑞超(1),,0,DJU,Djurgården,cmr7htxuy3giurx06aqlot5sc,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 瑞超；v2:三字码唯一
+保加利亚,1,欧国联(1),,0,BUL,Bulgaria,cmri0gldkbrf1lb07wrv7w9cm,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+克罗地亚,1,欧国联(1),,0,CRO,Croatia,cmri0glbnbrdzlb0761l2z8gc,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+兰斯,1,法乙(1),,0,REM,Reims,cmr7oa1fd6g08rx06oha743nf,法乙(62),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 REM 唯一命中，缺同场英文证据；v2:三字码唯一
+冰岛,1,欧国联(1),,0,ICE,Iceland,cmri0gldjbrf0lb076mx182f6,,已确认,三字码紧凑,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码紧凑
+勒阿弗尔,1,法甲(1),,0,LEH,Le Havre,cmr7oa1ft6g0grx06cu8pkpik,法甲(61),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 LEH 唯一命中，缺同场英文证据；v2:三字码唯一
+匈牙利,1,欧国联(1),,0,HUN,Hungary,cmri0glcwbreilb07snh6miqe,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+北京国安,1,亚冠精英(1),,0,FBJ,Beijing Guoan,cmr7bfbqi16hdrx06jzd6oq2y,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 亚冠精英；v2:译名核验
+北爱尔兰,1,欧国联(1),,0,NOR,Northern Ireland,cmri0gldibrezlb07uscws88h,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:译名核验
+北马其顿,1,欧国联(1),,0,MAC,North Macedonia,cmri0glajbrdslb07gio2pvkc,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+千叶市原,1,日职(1),,0,JEF,JEF United,cmril1t4lg70ws107ib8mapqw,日职(98),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 JEF 唯一命中，缺同场英文证据；v2:三字码唯一
+博尔顿,1,英冠(1),,0,BOL,Bolton Wanderers,cmr7hvaue3yttrx069g6w8jzc,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Bolton Wanderers, Bristol City, West Bromwich Albion；v2:三字码紧凑"
+卡尔马,1,瑞超(1),,0,KAL,Kalmar,cmr7htxvj3gj8rx06ycct9ygo,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 瑞超；v2:三字码唯一
+卢森堡,1,欧国联(1),,0,LUX,Luxembourg,cmri0gld2brenlb07wa4ek8zh,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+厄尔格里特,1,瑞超(1),,0,ORG,Örgryte,cmr7htxv53gizrx06oy2jm4xo,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 瑞超；v2:译名核验
+叻武里,1,亚冠精英(1),,0,RMP,Ratchaburi,cmr7bfbs916i6rx06vfrk6q2p,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 亚冠精英；v2:译名核验
+哈萨克斯坦,1,欧国联(1),,0,KAZ,Kazakhstan,cmri0glbrbre1lb07q7p1gu4u,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+哈马比,1,瑞超(1),,0,HAM,Hammarby,cmr7htxv13giwrx06vh6or9i0,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 瑞超；v2:译名核验
+哥伦布机员,1,美职(1),,0,CSC,Columbus Crew,cmr7fpl132tverx065tufyjxe,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 美职；v2:三字码唯一
+哥伦比亚,1,国际赛(1),,0,COM,Colombia,cmr7becf00u8xrx06mm08zlqn,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 国际赛；v2:译名核验
+圣吉尔联合,1,欧罗巴(1),,0,USG,Union Saint-Gilloise,cmri4ql1adn02lb07tal6mlv6,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+圣路易斯城,1,美职(1),,0,SLC,St. Louis City,cmr7skrg287tmrx06r8q9e5iw,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 美职；v2:译名核验
+圣马力诺,1,欧国联(1),,0,MAR,San Marino,cmri0gldbbretlb07vnw3jsx3,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+埃因霍温FC,1,荷乙(1),,0,EVN,Eindhoven,cmr7qewzv74rnrx06xz5sdhmz,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 荷乙；v2:三字码唯一
+基尔,1,德国杯(1),,0,HKL,Holstein Kiel,cmr79j1tk00ytrx06grb3a9uo,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 德国杯；v2:译名核验
+塞尔维亚,1,欧国联(1),,0,SEM,Serbia,cmri0glczbreklb07ha8r8v67,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:译名核验
+塞浦路斯,1,欧国联(1),,0,CYP,Cyprus,cmri0gld0bremlb077hv0te2j,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+夏洛特FC,1,美职(1),,0,CLF,Charlotte,cmr7fpl1c2tvnrx06ou39saog,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 美职；v2:译名核验
+大宫松鼠RB,1,日乙(1),,0,OMI,Omiya Ardija,cmril1t51g715s10751uk2pa8,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 日乙；v2:三字码唯一
+大田市民,1,亚冠精英(1),,0,DJC,Daejeon Hana Citizen,cmr7qg56a7h8frx06mazjjo6a,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 亚冠精英；v2:译名核验
+奥克兰FC,1,澳超(1),,0,AUF,Auckland,cmr79kq8k0mv2rx06nm85a0q2,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 澳超；v2:译名核验
+奥兰多城,1,美职(1),,0,OCY,Orlando City,cmr7fpl122tvdrx06jnll5q6q,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 美职；v2:三字码唯一
+奥勒松,1,挪超(1),,0,AAE,Aalesund,cmr7qedk06y22rx065wg8qy4n,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 挪超；v2:译名核验
+奥斯,1,荷乙(1),,0,TOP,TOP Oss,cmr7qex1w74t7rx06rcfxljys,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 荷乙；v2:三字码唯一
+奥林匹亚科斯,1,欧罗巴(1),,0,OLP,Olympiakos Piraeus,cmrib5shcfmx9lb07ohzdogip,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+威尔士,1,欧国联(1),,0,WAL,Wales,cmri0gl7sbrdalb07onmxrwe7,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+安德莱赫特,1,欧罗巴(1),,0,ANT,Anderlecht,cmri0gk6wbr4tlb07suirktef,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+富山胜利,1,日乙(1),,0,TYM,Kataller Toyama,cmrjf0tav94p8t507nddnoo0q,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 日乙；v2:三字码唯一
+尼斯,1,法甲(1),,0,NIC,Nice,cmr7oa1gm6g14rx06l4l4hm4q,法甲(61),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 NIC 唯一命中，缺同场英文证据；v2:三字码唯一
+巴伊亚,1,巴甲(1),,0,BHA,Bahia,cmr7ben6c0y4brx06mwp47j82,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 巴甲；v2:三字码唯一
+巴列卡诺,1,西甲(1),,0,VNO,Rayo Vallecano,cmr7m55uv5egcrx062mjtrjip,西甲(140),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 VNO 唯一命中，缺同场英文证据；v2:三字码唯一
+巴吞联,1,亚冠乙(1),,0,BKG,BG Pathum United,cmr7bfbm116eprx06b7un2wv9,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 亚冠乙；v2:译名核验
+巴拉圭,1,国际赛(1),,0,PGY,Paraguay,cmr7becf40u91rx06u388s6a7,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 国际赛；v2:译名核验
+巴拉纳竞技,1,巴甲(1),,0,ALP,Athletico Paranaense,cmr7wu5be9mvirx06t334cjiu,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 巴甲；v2:三字码唯一
+巴林,1,国际赛(1),,0,BAH,Bahrain,cmr7bf43f13tcrx06lacjlo8f,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 国际赛；v2:译名核验
+巴西,1,国际赛(1),,0,BRZ,Brazil,cmr7becfa0u97rx0622hjal58,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 国际赛；v2:译名核验
+布拉干蒂诺RB,1,巴甲(1),,0,RBG,RB Bragantino,cmr7benix0yf5rx060e732u0p,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 巴甲；v2:三字码唯一
+布拉格斯巴达,1,欧罗巴(1),,0,SPP,Sparta Praha,cmri4pzeqddcwlb07sl0lbuf3,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+布拉迪斯拉发,1,欧冠(1),,0,SLB,Slovan Bratislava,cmri2lbvwcmvmlb07i45ou65m,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+布里兰,1,亚冠精英(1),,0,BUU,Buriram United,cmr7be2oa0ql6rx06dxk7vdib,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 亚冠精英；v2:译名核验
+布雷斯特,1,法甲(1),,0,BRS,Brest,cmr7oa1gc6g0vrx06koloherl,法甲(61),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 BRS 唯一命中，缺同场英文证据；v2:三字码唯一
+希腊,1,欧国联(1),,0,GRE,Greece,cmri0gldbbreulb07r7a02boh,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+库奥皮奥,1,欧协联(1),,0,KUP,KuPS,cmri0gkctbr76lb07cyn1exu7,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+弗拉门戈,1,巴甲(1),,0,FLA,Flamengo,cmr7ben4v0y3wrx06tu6j4ewh,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 巴甲；v2:三字码唯一
+弗鲁米嫩塞,1,巴甲(1),,0,FLU,Fluminense,cmr7ben5v0y47rx06x9qa8tzt,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 巴甲；v2:三字码唯一
+德国,1,欧国联(1),,0,GER,Germany,cmr7bf3ya13qwrx06t4jm0x8u,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:译名核验
+德累斯顿,1,德乙(1),,0,DRE,Dynamo Dresden,cmr79j1u400yyrx06dygx5vwq,德乙(79),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 DRE 唯一命中，缺同场英文证据；v2:三字码唯一
+惠灵顿凤凰,1,澳超(1),,0,WTP,Wellington Phoenix,cmr79kq8g0muyrx06p1kfh4bk,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 澳超；v2:三字码唯一
+意大利,1,欧国联(1),,0,ITA,Italy,cmr7fon8w2jtfrx068v9ukesi,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+托卢卡,1,杯赛(1),,0,TLC,,,,待确认,跨国/杯赛无本队名单，三字码不可用,近30天无同场英文记录; goal无此联赛id: 杯赛
+拉普拉塔大学生,1,解放者杯(1),,0,ESD,Estudiantes,cmr7ben850y53rx06cvndchpz,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 解放者杯；v2:三字码唯一
+拉脱维亚,1,欧国联(1),,0,LAT,Latvia,cmr7djwpc1r54rx06hujsxglb,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+挪威,1,欧国联(1),,0,NOW,Norway,cmri0glcqbredlb07v83cl4ry,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+捷克,1,欧国联(1),,0,CZE,Czechia,cmri0glaxbrdwlb07geu1c1v9,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+摩尔多瓦,1,欧国联(1),,0,MOL,Moldova,cmri0glcjbre7lb07xtpd9b99,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+敦刻尔克,1,法乙(1),,0,DKQ,Dunkerque,cmr7oa1gh6g0zrx06rub5s0rf,法乙(62),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 DKQ 唯一命中，缺同场英文证据；v2:三字码唯一
+斯洛伐克,1,欧国联(1),,0,SVK,Slovakia,cmri0glcnbrealb07b45piw1w,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+斯洛文尼亚,1,欧国联(1),,0,SLO,Slovenia,cmri0glczbrellb07aoc37mmg,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:译名核验
+斯特拉斯堡,1,法甲(1),,0,STB,Strasbourg,cmr7oa1g36g0orx06y70lfzob,法甲(61),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 STB 唯一命中，缺同场英文证据；v2:三字码唯一
+新加坡,1,国际赛(1),,0,SGP,Singapore,cmr7bfx0s1ednrx06jote4loc,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 国际赛；v2:译名核验
+新潟天鹅,1,日乙(1),,0,ALR,Albirex Niigata,cmril1t3ig709s107ho5l5cfx,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 日乙；v2:三字码唯一
+新英格兰革命,1,美职(1),,0,NER,New England,cmr7skrgf87tyrx06oj04nuvs,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 美职；v2:译名核验
+日本,1,国际赛(1),,0,JPN,Japan,cmr7be1jn0q97rx068qgvwblf,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 国际赛；v2:译名核验
+普雷斯顿,1,英冠(1),,0,PRE,Preston North End,cmr7huvo73t6krx06seqnouaq,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Preston North End, Queens Park Rangers, Wolverhampton Wanderers；v2:三字码紧凑"
+智利,1,国际赛(1),,0,CHL,Chile,cmr7becf60u92rx06hrvfuwxh,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 国际赛；v2:译名核验
+曼谷港务,1,亚冠精英(1),,0,PTF,Port,cmr7becif0ua3rx06b28awao8,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 亚冠精英；v2:译名核验
+林肯城,1,英冠(1),,0,LIN,Lincoln City,cmr7hvaul3ytyrx06d9bn6ymz,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Lincoln City, West Bromwich Albion；v2:三字码唯一"
+柏太阳神,1,日职(1),,0,KAH,Kashiwa Reysol,cmril1t33g701s107yfew0v22,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Kashima Antlers, Kashiwa Reysol；v2:译名核验"
+柔佛,1,亚冠精英(1),,0,JDT,Johor Darul Ta'zim,cmr7be2oc0ql7rx061xqskdl1,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 亚冠精英；v2:译名核验
+查尔顿,1,英冠(1),,0,CHA,Charlton Athletic,cmr7huvob3t6nrx06lcvdb1r3,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Charlton Athletic, West Bromwich Albion；v2:三字码唯一"
+桑托斯,1,巴甲(1),,0,SAT,Santos,cmr7benho0yekrx06nkifdcbb,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 巴甲；v2:三字码唯一
+横滨水手,1,日职(1),,0,YOK,Yokohama F. Marinos,cmr7be2oi0qlcrx06zkofusb4,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Mito Hollyhock, Yokohama F. Marinos；v2:三字码唯一"
+比利时,1,欧国联(1),,0,BEG,Belgium,cmri0gl7wbrdclb07y9ui9mkg,,已确认,三字码紧凑,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码紧凑
+汉坎,1,挪超(1),,0,HKM,HamKam,cmr7qedki6y2drx06g8dsvb44,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 挪超；v2:译名核验
+江原FC,1,韩职(1),,0,GGW,Gangwon,cmr7be2s20qm8rx06u66vg4s9,韩职(292),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 GGW 唯一命中，缺同场英文证据；v2:三字码唯一
+法罗群岛,1,欧国联(1),,0,FAR,Faroe Islands,cmr7djwpb1r53rx06dcnwho2j,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+法马利康,1,葡超(1),,0,FMC,Famalicão,cmr7upbv18vokrx063o4hlxk5,葡超(94),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 FMC 唯一命中，缺同场英文证据；v2:三字码唯一
+波兰,1,欧国联(1),,0,POL,Poland,cmri0glcibre6lb07n0947fvq,,已确认,三字码紧凑,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码紧凑
+波黑,1,欧国联(1),,0,BOS,Bosnia-Herzegovina,cmri0gldobrf4lb07ho1ng8zi,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+洛杉矶FC,1,美职(1),,0,FCL,Los Angeles,cmr7dkzry228urx06817pe11e,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 美职；v2:译名核验
+浦和红钻,1,日职(1),,0,URA,Urawa Reds,cmril0t65fy8ws107irn5pyy7,日职(98),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 URA 唯一命中，缺同场英文证据；v2:三字码唯一
+浦项制铁,1,亚冠精英(1),,0,PHS,Pohang Steelers,cmr7be2nf0qksrx061zoc0x1t,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 亚冠精英；v2:译名核验
+海牙,1,荷甲(1),,0,ADO,ADO Den Haag,cmr7qewyr74qwrx06zhlag71s,荷甲(88),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 ADO 唯一命中，缺同场英文证据；v2:三字码唯一
+海登海姆,1,德乙(1),,0,HDH,Heidenheim,cmr79jabs03zqrx067m4v5hd8,德乙(79),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 HDH 唯一命中，缺同场英文证据；v2:三字码唯一
+淡宾尼士流浪,1,亚冠乙(1),,0,TPN,Tampines Rovers,cmr7bfbla16egrx06xk1bxo3p,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 亚冠乙；v2:译名核验
+湘南海洋,1,日乙(1),,0,SNB,Shonan Bellmare,cmril1t2zg6zys107al239upc,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 日乙；v2:三字码唯一
+爱尔兰,1,欧国联(1),,0,IRE,Republic of Ireland,cmri0gld4breolb07d4swfcuj,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:译名核验
+爱沙尼亚,1,欧国联(1),,0,EST,Estonia,cmr7djwp91r52rx06ers6fc1b,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+特尔斯达,1,荷甲(1),,0,TLT,Telstar,cmr7qeup77473rx06qzzbjbkn,荷甲(88),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 TLT 唯一命中，缺同场英文证据；v2:三字码唯一
+特罗姆瑟,1,挪超(1),,0,TRS,Tromsø,cmr7fq4ho315jrx06ksjrvt4s,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 挪超；v2:译名核验
+瑞典,1,欧国联(1),,0,SWE,Sweden,cmri0glcfbre4lb07cld48lze,,已确认,三字码紧凑,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码紧凑
+瑞士,1,欧国联(1),,0,SWI,Switzerland,cmri0gl7gbrd7lb078rs7jdzs,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+瓦尔韦克,1,荷乙(1),,0,RKC,RKC Waalwijk,cmr7qewzw74rorx063cdn2lw9,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 荷乙；v2:三字码唯一
+皇家盐湖城,1,美职(1),,0,RSL,Real Salt Lake,cmr7fpl0r2tv3rx06yk85xajv,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 美职；v2:三字码唯一
+福伦丹,1,荷乙(1),,0,FCV,Volendam,cmr7qeupg7478rx06zgq9fjx2,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 荷乙；v2:译名核验
+科索沃,1,欧国联(1),,0,KSO,Kosovo,cmri0gldgbrexlb076ll93ieo,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+科里蒂巴,1,巴甲(1),,0,COI,Coritiba,cmr7wu5bk9mvnrx06chj9be4p,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 巴甲；v2:译名核验
+米德尔斯堡,1,英冠(1),,0,MID,Middlesbrough,cmr7huvoa3t6mrx06hzky3nwa,,已确认,三字码唯一,"近30天无同场英文记录; 三字码候选: Middlesbrough, West Ham United；v2:三字码唯一"
+纽卡斯尔喷气机,1,澳超(1),,0,NCJ,Newcastle Jets FC,cmr79kq8m0mv3rx06tkpus8o2,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 澳超；v2:三字码唯一
+维多利亚,1,巴甲(1),,0,VTL,Vitória,cmr7wu5bu9mvvrx06mwso1ecv,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 巴甲；v2:译名核验
+维迪斯,1,荷乙(1),,0,VIT,Vitesse,cmr7qewyp74qurx063xsi8upt,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 荷乙；v2:三字码唯一
+罗德兹,1,法乙(1),,0,ROD,Rodez,cmr7oa1fp6g0drx06u9rav006,法乙(62),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 ROD 唯一命中，缺同场英文证据；v2:三字码唯一
+罗森博格,1,挪超(1),,0,RSB,Rosenborg,cmr7fq4h9315crx06nlwaxr15,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 挪超；v2:三字码唯一
+罗马尼亚,1,欧国联(1),,0,ROA,Romania,cmri0gldfbrewlb074yxnruhl,,已确认,三字码紧凑,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码紧凑
+芬兰,1,欧国联(1),,0,FIN,Finland,cmri0gl8dbrdhlb072e4jz581,,已确认,三字码紧凑,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码紧凑
+苏格兰,1,欧国联(1),,0,SCO,Scotland,cmri0glbqbre0lb07jtol5vzi,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+英格兰,1,欧国联(1),,0,ENG,England,cmri0glbsbre2lb072yztmb7g,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+荷兰,1,欧国联(1),,0,NET,Netherlands,cmri0gl9tbrdnlb07ukso9bnp,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+莱切,1,意甲(1),,0,LCC,Lecce,cmr7m6brj5t2yrx06ac0z83pm,意甲(135),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 LCC 唯一命中，缺同场英文证据；v2:三字码唯一
+萨尔普斯堡,1,挪超(1),,0,SPB,Sarpsborg 08,cmr7qedkl6y2grx06hd9kt2bw,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 挪超；v2:三字码唯一
+萨格勒布迪纳摩,1,欧罗巴(1),,0,DNZ,Dinamo Zagreb,cmri0gkb4br6jlb07mvax47zh,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+葡萄牙,1,欧国联(1),,0,POG,Portugal,cmr7bf3yg13r0rx06gmnj2lwu,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+葡萄牙国民,1,葡超(1),,0,NAI,Nacional,cmr7upbut8vofrx06xbvsogrd,葡超(94),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 NAI 唯一命中，缺同场英文证据；v2:三字码唯一
+蒙彼利埃,1,法乙(1),Montpellier,1,MPL,Montpellier,cmr7oa1fl6g09rx06xgb7cyjv,法乙(62),已确认,上一轮同场英文证据,
+蔚山现代,1,韩职(1),,0,USH,Ulsan HD,cmr7be2s80qmfrx062nzoapbz,韩职(292),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 USH 唯一命中，缺同场英文证据；v2:三字码唯一
+西布罗姆维奇,1,英冠(1),,0,WEB,West Bromwich Albion,cmr7huvoo3t6wrx066m18d5tn,英冠(40),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 WEB 唯一命中，缺同场英文证据；v2:三字码唯一
+西汉姆联,1,英冠(1),,0,WEH,West Ham United,cmr7fpx0k2ybjrx061uixdk7n,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: West Bromwich Albion, West Ham United, Wolverhampton Wanderers 等4个；v2:译名核验"
+西班牙,1,欧国联(1),,0,SPA,Spain,cmri0glckbre8lb07e78ldf64,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+西雅图海湾人,1,美职(1),,0,SSD,Seattle Sounders,cmr7dkzrn228qrx061tx62sti,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 美职；v2:三字码唯一
+贝西克塔斯,1,欧罗巴(1),,0,BES,Beşiktaş,cmri0ey51b6ktlb07w4ndafls,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+费内巴切,1,欧冠(1),,0,FEN,Fenerbahçe,cmri0ey3gb6jzlb07w6sj8iaq,,已确认,译名核验,近30天无同场英文记录; 只出现在欧冠/欧联/欧协联，跨国名单混排不做三字码候选；v2:译名核验
+赫根,1,瑞超(1),,0,HAC,Häcken,cmr7htxvi3gj7rx06gezxumuv,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 瑞超；v2:三字码唯一
+辛辛那提FC,1,美职(1),,0,CIN,Cincinnati,cmr7dkzrf228mrx06jngc7gqj,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 美职；v2:三字码唯一
+迈阿密国际,1,美职(1),,0,IMC,Inter Miami,cmr7dkzrm228prx06p39iq67p,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 美职；v2:译名核验
+阿尔梅勒城,1,荷乙(1),,0,AMC,Almere City,cmr7qewzd74rerx06hpx6b897,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 荷乙；v2:三字码唯一
+阿尔维卡,1,葡超(1),,0,ALV,Alverca,cmr7upbvc8vosrx06fxsvkhkk,葡超(94),已确认,三字码唯一,近30天无同场英文记录; 仅三字码 ALV 唯一命中，缺同场英文证据；v2:三字码唯一
+阿贾克斯,1,荷兰杯(1),,0,AJX,Ajax,cmr7qeuoj746wrx06wfszj7qx,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 荷兰杯；v2:译名核验
+阿马多拉,1,葡超(1),,0,AMA,Estrela,cmr7upbv48vomrx061vu9idhq,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Famalicão, Vitória Guimarães；v2:译名核验"
+雷克斯汉姆,1,英冠(1),,0,WRE,Wrexham,cmr7huvo03t6hrx062mqyere6,,已确认,三字码紧凑,"近30天无同场英文记录; 三字码候选: Bolton Wanderers, Wolverhampton Wanderers, Wrexham；v2:三字码紧凑"
+马姆洛迪日落,1,杯赛(1),,0,MSN,,,,待确认,跨国/杯赛无本队名单，三字码不可用,近30天无同场英文记录; goal无此联赛id: 杯赛
+马拉加,1,西甲(1),,0,MAL,Málaga,cmr7m55qw5ee2rx06xyvf2y3b,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Mallorca, Málaga；v2:译名核验"
+马斯特里赫特,1,荷乙(1),,0,MST,MVV,cmr7qewyk74qqrx065p5fxy2g,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 荷乙；v2:译名核验
+黑山,1,欧国联(1),,0,MNG,Montenegro,cmri0glcrbreelb07wpr5hc1v,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
