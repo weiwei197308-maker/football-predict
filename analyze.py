@@ -403,6 +403,24 @@ GROUNDED_PLAY_INSTRUCTION = """【已通过 Python 校验并锁定的核心剧�
 后续玩法必须围绕这份核心剧本生成，不得另行改变全场胜平负、净胜球区间或主推比分。让球结论由程序按实际体彩让球数与净胜球概率分布（缺失时按锁定首选比分）做确定性规则推导，你不需要也不得输出让球推荐、让球理由或让球信心；不得在玩法输出中编造任何概率数字。总进球必须包含锁定比分的进球总数；半全场全场部分必须与锁定胜平负一致。若发现不确定因素，请在理由中说明，不得静默更改核心剧本。"""
 
 
+# 提示词变体（影子实验专用）：PROMPT_VARIANT 默认未设置 → 生产走当前提示词；
+# 导入或替换失败绝不阻断正式分析。取值见 prompt_variants.py（lessons / odds / all）。
+PROMPT_VARIANT = os.environ.get("PROMPT_VARIANT", "").strip().lower()
+if PROMPT_VARIANT:
+    try:
+        import prompt_variants
+
+        SYSTEM_PROMPT, CORE_SCRIPT_PROMPT = prompt_variants.apply_text_variant(
+            PROMPT_VARIANT, SYSTEM_PROMPT, CORE_SCRIPT_PROMPT)
+        _variant_lessons = prompt_variants.build_lessons_variant(
+            PROMPT_VARIANT, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lessons.txt"),
+            ERROR_CATEGORIES)
+        if _variant_lessons is not None:
+            LESSONS_TEXT = _variant_lessons
+    except Exception:
+        pass
+
+
 def call_deepseek(match_data, api_key, extra_user_instruction=""):
     ensure_api_key_for_request(api_key)
     headers = {
