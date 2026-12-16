@@ -5,6 +5,7 @@ import os
 import sys
 import re
 import copy
+import time
 from datetime import date
 
 from history_provider import build_history_for_match
@@ -421,6 +422,68 @@ if PROMPT_VARIANT:
         pass
 
 
+# ---- LLM 可观测性：只记录用量，不影响请求/重试/降级逻辑 ----
+_LLM_USAGE = {"calls": 0, "failures": 0, "prompt_tokens": 0,
+              "completion_tokens": 0, "total_tokens": 0, "ms": 0}
+
+
+def reset_llm_usage():
+    """单场开始时清零累计用量。"""
+    for key in _LLM_USAGE:
+        _LLM_USAGE[key] = 0
+
+
+def llm_usage():
+    return dict(_LLM_USAGE)
+
+
+def _usage_tokens(data):
+    """从响应体安全提取 usage；缺失或非法时返回 0。"""
+    usage = data.get("usage") if isinstance(data, dict) else None
+    if not isinstance(usage, dict):
+        return 0, 0, 0
+
+    def _int(value):
+        try:
+            return int(value or 0)
+        except (TypeError, ValueError):
+            return 0
+
+    return (_int(usage.get("prompt_tokens")), _int(usage.get("completion_tokens")),
+            _int(usage.get("total_tokens")))
+
+
+def _record_llm_call(stage, system_chars, user_chars, lessons_chars, response_chars,
+                     usage, elapsed_ms, status="ok", reason=""):
+    """每次 LLM 调用的单行日志：只含尺寸/用量/耗时，不含 prompt 正文或密钥。"""
+    prompt_tokens, completion_tokens, total_tokens = usage or (0, 0, 0)
+    _LLM_USAGE["calls"] += 1
+    _LLM_USAGE["prompt_tokens"] += prompt_tokens
+    _LLM_USAGE["completion_tokens"] += completion_tokens
+    _LLM_USAGE["total_tokens"] += total_tokens
+    _LLM_USAGE["ms"] += elapsed_ms
+    if status != "ok":
+        _LLM_USAGE["failures"] += 1
+    line = (f"[llm] 阶段{stage} {status} system={system_chars} user={user_chars} "
+            f"lessons={lessons_chars} resp={response_chars} "
+            f"prompt_tokens={prompt_tokens} completion_tokens={completion_tokens} "
+            f"total_tokens={total_tokens} 耗时={elapsed_ms}ms")
+    if reason:
+        line += f" 原因={reason}"
+    print(line)
+
+
+def _log_match_llm_summary(home, away, status, reason=""):
+    used = llm_usage()
+    line = (f"[llm] 汇总 {home or '主队'} vs {away or '客队'} 调用={used['calls']} "
+            f"失败={used['failures']} prompt_tokens={used['prompt_tokens']} "
+            f"completion_tokens={used['completion_tokens']} total_tokens={used['total_tokens']} "
+            f"耗时={used['ms']}ms 状态={status}")
+    if reason:
+        line += f" 原因={reason[:80]}"
+    print(line)
+
+
 def call_deepseek(match_data, api_key, extra_user_instruction=""):
     ensure_api_key_for_request(api_key)
     headers = {
@@ -448,16 +511,30 @@ def call_deepseek(match_data, api_key, extra_user_instruction=""):
         "max_tokens": 1500,
     }
 
+    system_chars = len(final_system)
+    user_chars = len(user_content)
+    lessons_chars = len(LESSONS_TEXT or "")
+    started = time.monotonic()
     try:
         resp = requests.post(DEEPSEEK_API_URL, headers=headers,
                              json=payload, timeout=60)
         resp.raise_for_status()
         data = resp.json()
         content = data["choices"][0]["message"]["content"]
-        return content.strip()
+        text = content.strip()
+        _record_llm_call("二", system_chars, user_chars, lessons_chars, len(text),
+                         _usage_tokens(data),
+                         int((time.monotonic() - started) * 1000))
+        return text
     except requests.RequestException as e:
+        _record_llm_call("二", system_chars, user_chars, lessons_chars, 0, (0, 0, 0),
+                         int((time.monotonic() - started) * 1000),
+                         "失败", type(e).__name__)
         return f"__API_ERROR__: {e}"
     except (KeyError, IndexError) as e:
+        _record_llm_call("二", system_chars, user_chars, lessons_chars, 0, (0, 0, 0),
+                         int((time.monotonic() - started) * 1000),
+                         "失败", f"ParseError:{type(e).__name__}")
         return f"__PARSE_ERROR__: {e}"
 
 
@@ -505,13 +582,25 @@ def call_deepseek_core_script(match_data, api_key, feedback=""):
         "temperature": 0.4,
         "max_tokens": 900,
     }
+    started = time.monotonic()
     try:
         resp = requests.post(DEEPSEEK_API_URL, headers=headers, json=payload, timeout=60)
         resp.raise_for_status()
-        return resp.json()["choices"][0]["message"]["content"].strip()
+        data = resp.json()
+        text = data["choices"][0]["message"]["content"].strip()
+        _record_llm_call("一", len(CORE_SCRIPT_PROMPT), len(user_content), 0, len(text),
+                         _usage_tokens(data),
+                         int((time.monotonic() - started) * 1000))
+        return text
     except requests.RequestException as e:
+        _record_llm_call("一", len(CORE_SCRIPT_PROMPT), len(user_content), 0, 0, (0, 0, 0),
+                         int((time.monotonic() - started) * 1000),
+                         "失败", type(e).__name__)
         return f"__API_ERROR__: {e}"
     except (KeyError, IndexError, TypeError) as e:
+        _record_llm_call("一", len(CORE_SCRIPT_PROMPT), len(user_content), 0, 0, (0, 0, 0),
+                         int((time.monotonic() - started) * 1000),
+                         "失败", f"ParseError:{type(e).__name__}")
         return f"__PARSE_ERROR__: {e}"
 
 
@@ -592,6 +681,7 @@ def analyze_core_script(match_data, api_key, home="", away="", max_retries=1, re
             })
         if attempt + 1 < attempts:
             feedback = build_core_feedback_text(validation, parse_error)
+            print(f"[llm] 阶段一 重生成 第{attempt + 2}/{attempts}次 原因=上次输出未通过校验")
 
     report = format_core_validation_report(last_validation or {}, len(raw_attempts))
     err = "核心剧本校验未通过，已阻止第二阶段玩法分析"
@@ -657,6 +747,7 @@ def apply_locked_core_script(parsed, core):
 
 def analyze_match_two_stage(match_data, api_key, handicap_line, home="", away="", max_retries=1):
     """两阶段编排：先锁定并校验核心剧本，成功后才调用玩法层。"""
+    reset_llm_usage()
     core_details = analyze_core_script(
         match_data, api_key, home=home, away=away, max_retries=max_retries,
         return_details=True,
@@ -668,6 +759,7 @@ def analyze_match_two_stage(match_data, api_key, handicap_line, home="", away=""
     if core_error or not core_details.get("ok") or not isinstance(core, dict):
         blocked_report = "\n\n".join(x for x in [core_report, audit_report,
             "状态：核心剧本校验未通过，已阻止第二阶段正式玩法分析；本场不产生胜平负等任何玩法预测。"] if x)
+        _log_match_llm_summary(home, away, "失败", core_error or "核心剧本校验未通过")
         return None, blocked_report, core_error or "核心剧本校验未通过，已阻止第二阶段玩法分析"
 
     locked = {
@@ -689,8 +781,10 @@ def analyze_match_two_stage(match_data, api_key, handicap_line, home="", away=""
     raw = call_deepseek(match_data, api_key, extra_user_instruction=instruction)
     parsed, err = extract_json(raw)
     if err:
+        _log_match_llm_summary(home, away, "失败", "第二阶段 JSON 解析失败")
         return None, core_report, f"第二阶段玩法层 JSON 获取/解析失败：{err}"
     if not isinstance(parsed, dict):
+        _log_match_llm_summary(home, away, "失败", "第二阶段返回值非 JSON 对象")
         return None, core_report, "第二阶段玩法层返回值不是 JSON 对象"
 
     # 在任何覆盖/修正之前，保留 LLM 原始玩法输出快照（不写入 CSV，用于复盘对照）
@@ -702,6 +796,7 @@ def analyze_match_two_stage(match_data, api_key, handicap_line, home="", away=""
         "锁定核心剧本": json.loads(json.dumps(locked, ensure_ascii=False, default=str)),
     }
     combined_report = core_report + "\n\n" + audit_report + "\n\n【五种玩法校验】\n" + play_report
+    _log_match_llm_summary(home, away, "成功")
     return parsed, combined_report, None
 
 

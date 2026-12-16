@@ -181,6 +181,7 @@ def build_cache(csv_path=None, out_dir=None, raw_dir=None, refresh=False,
     failures = []
     reused = fetched = 0
     requests_before = goal_client.request_count()
+    goal_client.reset_stats()
 
     for row in rows:
         mid = str(row.get("matchId") or "").strip()
@@ -264,6 +265,7 @@ def build_cache(csv_path=None, out_dir=None, raw_dir=None, refresh=False,
         "缓存路径": cache_path,
         "failures": failures,
     }
+    goal_client.log_summary()
     return summary
 
 

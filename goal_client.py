@@ -20,6 +20,32 @@ MIN_INTERVAL = float(os.environ.get("GOAL_MIN_INTERVAL", "0.35"))
 _request_count = 0
 _last_call = [0.0]
 
+# 可观测性：仅统计与打印，不参与限速/重试决策
+_STATS = {"requests": 0, "status_429": 0, "timeouts": 0, "retries": 0, "total_ms": 0.0}
+
+
+def stats():
+    """返回本进程 goal-api 请求统计的副本（供日志/验证使用）。"""
+    return dict(_STATS)
+
+
+def reset_stats():
+    """清零请求统计（批次开始时调用，不影响 _request_count）。"""
+    for key in _STATS:
+        _STATS[key] = 0 if key != "total_ms" else 0.0
+
+
+def _log(message):
+    print(f"[goal] {message}")
+
+
+def log_summary():
+    """批次汇总：请求数 / 429 / 超时 / 重试 / 平均耗时。"""
+    reqs = _STATS["requests"]
+    avg_ms = int(_STATS["total_ms"] / reqs) if reqs else 0
+    _log(f"汇总 请求={reqs} 429={_STATS['status_429']} 超时={_STATS['timeouts']} "
+         f"重试={_STATS['retries']} 平均耗时={avg_ms}ms")
+
 
 class GoalApiError(RuntimeError):
     """goal-api 调用/解析失败；kind 区分 config/auth/quota/http/timeout/network/parse。"""
@@ -65,17 +91,47 @@ def goal_get(path, params=None, timeout=None):
     last_error = None
     for attempt in range(HTTP_RETRIES):
         _throttle()
+        started = time.monotonic()
         try:
             resp = requests.get(url, params=params or {}, headers=headers,
                                 timeout=timeout or HTTP_TIMEOUT)
+            elapsed_ms = int((time.monotonic() - started) * 1000)
             _request_count += 1
+            _STATS["requests"] += 1
+            _STATS["total_ms"] += elapsed_ms
+            is_429 = resp.status_code == 429
+            if is_429:
+                _STATS["status_429"] += 1
+            _log(f"GET /{path.lstrip('/')} status={resp.status_code} 耗时={elapsed_ms}ms "
+                 f"第{attempt + 1}/{HTTP_RETRIES}次 429={'yes' if is_429 else 'no'}")
             break
         except requests.Timeout:
+            elapsed_ms = int((time.monotonic() - started) * 1000)
             _request_count += 1
+            _STATS["requests"] += 1
+            _STATS["timeouts"] += 1
+            _STATS["total_ms"] += elapsed_ms
             last_error = GoalApiError("goal-api 请求超时", kind="timeout")
+            backoff = RETRY_BACKOFF * (attempt + 1)
+            retrying = attempt < HTTP_RETRIES - 1
+            if retrying:
+                _STATS["retries"] += 1
+            _log(f"GET /{path.lstrip('/')} 超时 耗时={elapsed_ms}ms "
+                 f"第{attempt + 1}/{HTTP_RETRIES}次 重试={'yes' if retrying else 'no'} "
+                 f"退避={backoff if retrying else 0}s")
         except requests.RequestException as e:
+            elapsed_ms = int((time.monotonic() - started) * 1000)
             _request_count += 1
+            _STATS["requests"] += 1
+            _STATS["total_ms"] += elapsed_ms
             last_error = GoalApiError(f"goal-api 网络错误: {type(e).__name__}", kind="network")
+            backoff = RETRY_BACKOFF * (attempt + 1)
+            retrying = attempt < HTTP_RETRIES - 1
+            if retrying:
+                _STATS["retries"] += 1
+            _log(f"GET /{path.lstrip('/')} 网络错误={type(e).__name__} 耗时={elapsed_ms}ms "
+                 f"第{attempt + 1}/{HTTP_RETRIES}次 重试={'yes' if retrying else 'no'} "
+                 f"退避={backoff if retrying else 0}s")
         if attempt < HTTP_RETRIES - 1:
             time.sleep(RETRY_BACKOFF * (attempt + 1))
     if resp is None:
