@@ -309,3 +309,41 @@ SBV精英,1,荷兰杯(1),,0,EXE,Excelsior,cmr7qeup47471rx06lcqxsuw9,,已确认,�
 马拉加,1,西甲(1),,0,MAL,Málaga,cmr7m55qw5ee2rx06xyvf2y3b,,已确认,译名核验,"近30天无同场英文记录; 三字码候选: Mallorca, Málaga；v2:译名核验"
 马斯特里赫特,1,荷乙(1),,0,MST,MVV,cmr7qewyk74qqrx065p5fxy2g,,已确认,译名核验,近30天无同场英文记录; goal无此联赛id: 荷乙；v2:译名核验
 黑山,1,欧国联(1),,0,MNG,Montenegro,cmri0glcrbreelb07wpr5hc1v,,已确认,三字码唯一,近30天无同场英文记录; goal无此联赛id: 欧国联；v2:三字码唯一
+贝尔格莱德红星,1,欧协联,Crvena zvezda,1,,Crvena zvezda,cmrib61iqfq3elb07c3b5isxv,欧协联(165),已确认,同场英文证据:12-17 欧协联 fixture 主客一致,goal名 Crvena zvezda；名单同时出现于 欧协联/欧罗巴；fixture=Crvena zvezda vs Trabzonspor
+特拉布宗体育,2,欧协联,Trabzonspor,1,,Trabzonspor,cmri0ey33b6jrlb07mo6ei5jt,欧协联(165),已确认,同场英文证据:12-17 欧协联 fixture 主客一致,goal名 Trabzonspor；名单同时出现于 欧协联/欧罗巴；fixture=Crvena zvezda vs Trabzonspor
+阿拉木图凯拉特,1,欧协联,Kairat,1,,Kairat,cmri0gkcxbr79lb0713joq7ui,欧协联(165),已确认,同场英文证据:12-17 欧协联 fixture 主客一致,goal名 Kairat；名单同时出现于 欧协联/欧罗巴；fixture=Twente vs Kairat Almaty
+中日德兰,1,欧协联,Midtjylland,1,,Midtjylland,cmri0fmvtbft6lb07jj5ws9oo,欧协联(165),已确认,同场英文证据:12-17 欧协联 fixture 主客一致,goal名 Midtjylland；名单同时出现于 欧协联/欧罗巴；fixture=Midtjylland vs Hajduk Split
+斯普利特海杜克,1,欧协联,Hajduk Split,1,,Hajduk Split,cmri0gk7obr5blb07ywp0zetj,欧协联(165),已确认,同场英文证据:12-17 欧协联 fixture 主客一致,goal名 Hajduk Split；名单同时出现于 欧协联/欧罗巴；fixture=Midtjylland vs Hajduk Split
+米亚尔比,2,"欧协联,瑞超",Mjällby,1,,Mjällby,cmr7fq4hi315erx061q13202j,瑞超(18),已确认,同场英文证据:12-17 欧协联 fixture 主客一致,goal名 Mjällby；名单同时出现于 欧协联/欧罗巴/瑞超；fixture=Atalanta vs Mjallby
+北西兰,1,欧协联,Nordsjælland,1,,Nordsjælland,cmri0fmvzbft9lb075oywx1lt,欧协联(165),已确认,同场英文证据:12-17 欧协联 fixture 主客一致,goal名 Nordsjælland；名单同时出现于 欧协联；fixture=Nordsjaelland vs KuPS
+林肯红色小鬼,1,欧协联,Lincoln Red Imps,1,,Lincoln Red Imps,cmri0gkd8br7flb070wamqd06,欧协联(165),已确认,同场英文证据:12-17 欧协联 fixture 主客一致,goal名 Lincoln Red Imps；名单同时出现于 欧协联/欧罗巴；fixture=Monaco vs Lincoln Red Imps
+根特,1,欧协联,Gent,1,,Gent,cmri0gzocbws9lb0708difz7f,欧协联(165),已确认,同场英文证据:12-17 欧协联 fixture 主客一致,goal名 Gent；名单同时出现于 欧协联；fixture=Gent vs Brann
+布兰,3,"挪超,欧协联",Brann,1,,Brann,cmr7qedkj6y2erx063d3169ws,欧协联(165),已确认,同场英文证据:12-17 欧协联 fixture 主客一致,goal名 Brann；名单同时出现于 欧协联；fixture=Gent vs Brann
+波兹南莱赫,3,欧罗巴,Lech Poznań,0,,Lech Poznań,cmri0gkcobr74lb07hmo0x5wp,欧罗巴(76),已确认,译名核验:欧罗巴名单 ≥0.9,goal名 Lech Poznań；名单同时出现于 欧罗巴
+凯尔特人,2,欧罗巴,Celtic,0,,Celtic,cmrib4llnf750lb07ov46pjjt,欧罗巴(76),已确认,译名核验:欧罗巴名单 ≥0.9,goal名 Celtic；名单同时出现于 欧罗巴
+萨尔茨堡,1,欧罗巴,Salzburg,0,,Salzburg,cmr7hu9ss3l1brx06smv6byzh,欧罗巴(76),已确认,译名核验:欧罗巴名单 ≥0.9,goal名 Salzburg；名单同时出现于 欧罗巴
+奥莫尼亚,1,欧罗巴,Omonia Nicosia,0,,Omonia Nicosia,cmrikymm8f67js107b5jh5adp,欧罗巴(76),已确认,译名核验:欧罗巴名单 ≥0.9,goal名 Omonia Nicosia；名单同时出现于 欧罗巴
+费伦茨瓦罗斯,1,欧罗巴,Ferencváros,0,,Ferencváros,cmri0gk70br4ulb07mfk2k6wl,欧罗巴(76),已确认,译名核验:欧罗巴名单 ≥0.9,goal名 Ferencváros；名单同时出现于 欧罗巴
+土耳其,3,欧国联,Türkiye,0,,Türkiye,cmri0gl5rbrd1lb07jlkmemdv,欧国联(54),已确认,译名核验:欧国联名单 ≥0.9,goal名 Türkiye；名单同时出现于 欧国联
+奥地利,2,欧国联,Austria,0,,Austria,cmri0gl9lbrdmlb07dlbg8c2c,欧国联(54),已确认,译名核验:欧国联名单 ≥0.9,goal名 Austria；名单同时出现于 欧国联
+法国,2,欧国联,France,0,,France,cmri0glcrbreflb07jvwskgmg,欧国联(54),已确认,译名核验:欧国联名单 ≥0.9,goal名 France；名单同时出现于 欧国联
+格鲁吉亚,2,欧国联,Georgia,0,,Georgia,cmri0glddbrevlb071fto3v6t,欧国联(54),已确认,译名核验:欧国联名单 ≥0.9,goal名 Georgia；名单同时出现于 欧国联
+阿尔巴尼亚,1,欧国联,Albania,0,,Albania,cmri0gld7breqlb07lgxj6fr7,欧国联(54),已确认,译名核验:欧国联名单 ≥0.9,goal名 Albania；名单同时出现于 欧国联
+代格福什,3,瑞超,Degerfors,0,,Degerfors,cmr7htxv83gj2rx06abuyicsb,瑞超(18),已确认,译名核验:瑞超名单 ≥0.9,goal名 Degerfors；名单同时出现于 瑞超
+马尔默,3,瑞超,Malmö FF,0,,Malmö FF,cmr7htxux3gitrx06vz7c2nil,瑞超(18),已确认,译名核验:瑞超名单 ≥0.9,goal名 Malmö FF；名单同时出现于 瑞超
+埃尔夫斯堡,3,瑞超,Elfsborg,0,,Elfsborg,cmr7htxvb3gj3rx06gmhpj7bo,瑞超(18),已确认,译名核验:瑞超名单 ≥0.9,goal名 Elfsborg；名单同时出现于 瑞超
+哥德堡盖斯,3,瑞超,GAIS,0,,GAIS,cmr7htxuz3givrx06i1z7bzgq,瑞超(18),已确认,译名核验:瑞超名单 ≥0.9,goal名 GAIS；名单同时出现于 欧协联/瑞超
+布鲁马波卡纳,2,瑞超,Brommapojkarna,0,,Brommapojkarna,cmr7htxvg3gj6rx06pamtyefl,瑞超(18),已确认,译名核验:瑞超名单 ≥0.9,goal名 Brommapojkarna；名单同时出现于 瑞超
+天狼星,2,瑞超,Sirius,0,,Sirius,cmr7htxv73gj1rx06k8ce5sdi,瑞超(18),已确认,译名核验:瑞超名单 ≥0.9,goal名 Sirius；名单同时出现于 瑞超
+AIK索尔纳,2,瑞超,AIK,0,,AIK,cmr7htxvd3gj4rx06v9t6pfb9,瑞超(18),已确认,译名核验:瑞超名单 ≥0.9,goal名 AIK；名单同时出现于 瑞超
+韦斯特罗斯,1,瑞超,Västerås,0,,Västerås,cmr7htxv23gixrx06458xtjer,瑞超(18),已确认,译名核验:瑞超名单 ≥0.9,goal名 Västerås；名单同时出现于 瑞超
+米拉索尔,4,巴甲,Mirassol,0,,Mirassol,cmr7ben5g0y41rx06lahvsmku,巴甲(20),已确认,译名核验:巴甲名单 ≥0.9,goal名 Mirassol；名单同时出现于 巴甲
+米内罗竞技,6,"巴甲,巴西杯",Atlético Mineiro,0,,Atlético Mineiro,cmr7beniq0yf2rx06ojbz7pzv,巴甲(20),已确认,译名核验:巴甲名单 ≥0.9,goal名 Atlético Mineiro；名单同时出现于 巴甲
+巴西国际,3,巴甲,Internacional,0,,Internacional,cmr7wu5bp9mvrrx06rr57afeo,巴甲(20),已确认,译名核验:巴甲名单 ≥0.9,goal名 Internacional；名单同时出现于 巴甲
+里莫,2,巴甲,Remo,0,,Remo,cmr7wu5bw9mvxrx06z1vgejke,巴甲(20),已确认,译名核验:巴甲名单 ≥0.9,goal名 Remo；名单同时出现于 巴甲
+沙佩科恩斯,2,巴甲,Chapecoense,0,,Chapecoense,cmr7wu5bv9mvwrx06zaocp3x9,巴甲(20),已确认,译名核验:巴甲名单 ≥0.9,goal名 Chapecoense；名单同时出现于 巴甲
+瓦斯科达伽马,2,巴甲,Vasco da Gama,0,,Vasco da Gama,cmr7beniv0yf4rx06mrgkxg3l,巴甲(20),已确认,译名核验:巴甲名单 ≥0.9,goal名 Vasco da Gama；名单同时出现于 巴甲
+克拉约瓦大学,1,欧协联,Universitatea Craiova,0,,Universitatea Craiova,cmri0gkbebr6llb077fe460uo,欧协联(165),已确认,译名核验:欧协联名单 ≥0.9,goal名 Universitatea Craiova；名单同时出现于 欧协联/欧罗巴
+腓特烈斯塔,2,挪超,Fredrikstad,0,,Fredrikstad,cmr7qedkh6y2crx06mfzuq0is,挪超(16),已确认,译名核验:挪超名单 ≥0.9,goal名 Fredrikstad；名单同时出现于 挪超
+瓦勒伦加,2,挪超,Vålerenga,0,,Vålerenga,cmr7qedk76y26rx06uwm9cvyr,挪超(16),已确认,译名核验:挪超名单 ≥0.9,goal名 Vålerenga；名单同时出现于 挪超
+奥斯陆KFUM,1,挪超,KFUM,0,,KFUM,cmr7qedju6y1zrx06ii7wdssz,挪超(16),已确认,译名核验:挪超名单 ≥0.9,goal名 KFUM；名单同时出现于 挪超
