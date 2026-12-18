@@ -745,6 +745,80 @@ def apply_locked_core_script(parsed, core):
     return parsed
 
 
+_HISTORY_MISSING_ITEM = r"(?:双方|主队|客队|两队)?(?:近期战绩|近期状态|近期表现|历史交锋|交锋记录|历史数据)"
+_HISTORY_MISSING_BOILERPLATE_RE = re.compile(
+    r"未提供\s*" + _HISTORY_MISSING_ITEM
+    + r"(?:\s*[、，,和与及/／]\s*" + _HISTORY_MISSING_ITEM + r")*(?:数据|信息)?")
+
+
+def _missing_history_items(match_data):
+    """按本次实际注入的历史字段，列出真正缺失的项（不推测、不引用未给数据）。"""
+    md = match_data if isinstance(match_data, dict) else {}
+    hist = md.get("历史数据")
+    hist = hist if isinstance(hist, dict) else {}
+    home = str(md.get("主队", "") or "").strip()
+    away = str(md.get("客队", "") or "").strip()
+
+    def _present(key):
+        return bool(str(hist.get(key, "") or "").strip())
+
+    if home and away:
+        home_ok = _present(f"{home} 近期战绩")
+        away_ok = _present(f"{away} 近期战绩")
+    else:
+        recent_keys = [k for k in hist if str(k).endswith("近期战绩")]
+        home_ok = len(recent_keys) >= 1
+        away_ok = len(recent_keys) >= 2
+
+    items = []
+    if not home_ok and not away_ok:
+        items.append("双方近期战绩")
+    else:
+        if not home_ok:
+            items.append(f"{home or '主队'}近期战绩")
+        if not away_ok:
+            items.append(f"{away or '客队'}近期战绩")
+    if not _present("历史交锋"):
+        items.append("历史交锋")
+    return items
+
+
+def format_missing_history_statement(items):
+    """把缺失项列表格式化为「缺X与Y数据」；无缺失时返回空串。"""
+    if not items:
+        return ""
+    return "缺" + "与".join(items) + "数据"
+
+
+def ensure_history_missing_statement(text, match_data):
+    """数据缺失说明的确定性兜底：仅空值或「未提供…」套话按实际字段改写。
+
+    模型已写出的具体缺失说明（哪怕措辞不同）原样保留；套话只替换套话及其
+    紧跟的同类枚举，句子其余内容（如伤停/轮换）保留。
+    """
+    actual = format_missing_history_statement(_missing_history_items(match_data))
+    raw = str(text or "").strip()
+    if not isinstance(match_data, dict):
+        # 无比赛上下文（如仅做玩法一致性单测）时不推断缺失项，保持原文
+        return raw
+    if not raw:
+        return actual
+    if not _HISTORY_MISSING_BOILERPLATE_RE.search(raw):
+        return raw
+
+    segments = [s.strip() for s in re.split(r"[；;]", raw) if s.strip()]
+    rewritten = []
+    for seg in segments:
+        if _HISTORY_MISSING_BOILERPLATE_RE.search(seg):
+            seg = _HISTORY_MISSING_BOILERPLATE_RE.sub(lambda _m: actual, seg)
+            if not actual:
+                seg = re.sub(r"^[、，,；;\s]+", "", seg)
+            seg = re.sub(r"\s{2,}", " ", seg).strip()
+        if seg:
+            rewritten.append(seg)
+    return "；".join(rewritten)
+
+
 def analyze_match_two_stage(match_data, api_key, handicap_line, home="", away="", max_retries=1):
     """两阶段编排：先锁定并校验核心剧本，成功后才调用玩法层。"""
     reset_llm_usage()
@@ -1029,6 +1103,13 @@ def post_process_prediction(parsed, handicap_line, match_data=None):
     # A 思路：并入让球临界线分析说明与无法判定项（不改变已由程序推导的让球结论）
     handicap_notes = list(handicap_analysis.get("notes", []))
     extra_unjudgeable.extend(handicap_analysis.get("unjudgeable", []))
+
+    # 4. 数据缺失说明：空值或「未提供…」套话按实际历史字段确定性改写
+    old_missing = str(result.get("数据缺失说明", "") or "").strip()
+    new_missing = ensure_history_missing_statement(old_missing, match_data)
+    if new_missing != old_missing:
+        result["数据缺失说明"] = new_missing
+        fixes.append("数据缺失说明已由空值/通用套话改写为逐项缺失说明")
 
     # ---- 修正后重新检查：报告必须来自修正后的状态 ----
     recheck_hard, recheck_soft, recheck_unjudgeable = run_consistency_checks(result, handicap_line)
