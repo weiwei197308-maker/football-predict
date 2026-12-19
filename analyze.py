@@ -832,6 +832,33 @@ HANDICAP_CONFIDENCE_BANDS = (
 )
 HANDICAP_CONFIDENCE_FLOOR = 4
 
+# 让球理由的口径说明：只追加文字，不参与推导，也不改变任何推荐字段。
+HANDICAP_CALIBER_NOTE = "（口径：按净胜球五档概率聚合，与首选比分为不同口径）"
+HANDICAP_CRITICAL_NOTE = "临界盘：首选比分落在让球平档，与聚合结论不同属正常"
+
+
+def _append_reason_note(text, note):
+    """在理由末尾追加说明；同一说明已存在时不重复追加。"""
+    text = str(text or "").rstrip()
+    if not note or note in text:
+        return text
+    return f"{text}\n{note}" if text else note
+
+
+def handicap_reason_notes(first_score, handicap, primary_label):
+    """v2 让球理由的固定口径说明；临界盘再补一条提示（仅文字，不影响结论）。"""
+    notes = [HANDICAP_CALIBER_NOTE]
+    pair = parse_score(first_score) if first_score else None
+    if pair is not None:
+        expected = derive_handicap_recommendation(first_score, handicap)
+        if (expected != "让球无法判定"
+                and expected[-1] != str(primary_label or "")[-1:]):
+            if expected.endswith("平"):
+                notes.append(HANDICAP_CRITICAL_NOTE)
+            else:
+                notes.append(f"临界盘：首选比分应然为 {expected}，与聚合结论不同属正常")
+    return notes
+
 
 def map_probability_mass_to_handicap_confidence(mass):
     """概率质量 → 让球信心整数；非法输入返回 None（调用方留空）。
@@ -1052,6 +1079,8 @@ def post_process_prediction(parsed, handicap_line, match_data=None):
                 )
         reason_lines.extend(u if u.endswith("。") else u + "。" for u in decision["uncertainties"])
         result["让球理由"] = "\n".join(reason_lines)
+        for handicap_note in handicap_reason_notes(first_score, hc, decision["primary"]):
+            result["让球理由"] = _append_reason_note(result["让球理由"], handicap_note)
         notes.extend(decision["uncertainties"])
         # 让球信心：覆盖主推方向的概率质量映射（exact 用精确概率，区间分布取下界）
         if decision.get("exact"):
