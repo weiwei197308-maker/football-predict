@@ -5,6 +5,7 @@ import os
 import sys
 import re
 import copy
+import math
 import time
 from datetime import date
 
@@ -819,6 +820,55 @@ def ensure_history_missing_statement(text, match_data):
     return "；".join(rewritten)
 
 
+# 让球信心（程序推导，非模型主观信心）：
+# 取「覆盖最终让球主推方向的概率质量」做左闭右开分档映射，单调、边界闭合，落 4–8 整数。
+# 概率来源为 v2 净胜球五桶分布；exact=False 时取主推方向概率下界（保守，不把跨档
+# 未分配质量当成确定概率）。v1/概率缺失时留空，不伪造、不回退场级信心。
+HANDICAP_CONFIDENCE_BANDS = (
+    (0.65, 8),
+    (0.55, 7),
+    (0.45, 6),
+    (0.35, 5),
+)
+HANDICAP_CONFIDENCE_FLOOR = 4
+
+
+def map_probability_mass_to_handicap_confidence(mass):
+    """概率质量 → 让球信心整数；非法输入返回 None（调用方留空）。
+
+    分档（左闭右开、单调）：≥0.65→8，[0.55,0.65)→7，[0.45,0.55)→6，
+    [0.35,0.45)→5，<0.35→4。该值是概率质量映射值，不代表模型主观把握。
+    """
+    if mass is None or isinstance(mass, bool):
+        return None
+    try:
+        m = float(mass)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(m) or m < 0.0 or m > 1.0:
+        return None
+    for threshold, value in HANDICAP_CONFIDENCE_BANDS:
+        if m >= threshold:
+            return value
+    return HANDICAP_CONFIDENCE_FLOOR
+
+
+def _set_play_confidence(result, key, value):
+    play_conf = result.get("分玩法信心")
+    play_conf = dict(play_conf) if isinstance(play_conf, dict) else {}
+    play_conf[key] = value
+    result["分玩法信心"] = play_conf
+
+
+def _drop_play_confidence(result, key):
+    """移除模型自行给出的该玩法信心，保证让球信心只能由程序推导。"""
+    play_conf = result.get("分玩法信心")
+    if isinstance(play_conf, dict) and key in play_conf:
+        play_conf = dict(play_conf)
+        play_conf.pop(key, None)
+        result["分玩法信心"] = play_conf
+
+
 def analyze_match_two_stage(match_data, api_key, handicap_line, home="", away="", max_retries=1):
     """两阶段编排：先锁定并校验核心剧本，成功后才调用玩法层。"""
     reset_llm_usage()
@@ -956,6 +1006,7 @@ def post_process_prediction(parsed, handicap_line, match_data=None):
         result["净胜球概率分布"] = None
         result["让球结果概率"] = None
         result["概率来源"] = f"缺失：让球数 {handicap_line!r} 无法解析，净胜球概率无法映射为让球概率"
+        _drop_play_confidence(result, "让球")
     elif isinstance(net_probs, dict):
         mapping = map_net_goal_probs_to_handicap(net_probs, hc)
         decision = select_handicap_picks(mapping, handicap_odds=rq_odds_clean)
@@ -1002,6 +1053,15 @@ def post_process_prediction(parsed, handicap_line, match_data=None):
         reason_lines.extend(u if u.endswith("。") else u + "。" for u in decision["uncertainties"])
         result["让球理由"] = "\n".join(reason_lines)
         notes.extend(decision["uncertainties"])
+        # 让球信心：覆盖主推方向的概率质量映射（exact 用精确概率，区间分布取下界）
+        if decision.get("exact"):
+            handicap_mass = decision["probabilities"].get(decision["primary"])
+        else:
+            handicap_bounds = decision.get("bounds", {}).get(decision["primary"])
+            handicap_mass = handicap_bounds[0] if handicap_bounds else None
+        handicap_confidence = map_probability_mass_to_handicap_confidence(handicap_mass)
+        if handicap_confidence is not None:
+            _set_play_confidence(result, "让球", handicap_confidence)
     elif first_score:
         derived = derive_handicap_recommendation(first_score, hc)
         if derived != "让球无法判定" and current != derived:
@@ -1037,6 +1097,7 @@ def post_process_prediction(parsed, handicap_line, match_data=None):
                 "缺失：模型核心剧本未提供有效净胜球概率分布；让球按首选比分单点推导（v1），"
                 "不反映净胜球分布，备选比分仅作替代剧本说明、不参与概率累加"
             )
+        _drop_play_confidence(result, "让球")
     else:
         extra_unjudgeable.append("首选比分缺失，让球推荐无法核对")
         result["让球推导版本"] = HANDICAP_VERSION_V1
@@ -1051,6 +1112,7 @@ def post_process_prediction(parsed, handicap_line, match_data=None):
             notes.append(
                 f"净胜球概率二次校验失败（{v2_recheck_failed}），且首选比分缺失，"
                 "让球无法核对；失败原因同时写入「概率来源」字段")
+        _drop_play_confidence(result, "让球")
 
     # 2. 总进球：规范化 + 去重；首选比分对应值缺失时补在末尾（不制造优先假象）
     if first_score:
@@ -1222,7 +1284,8 @@ CSV_FIELDNAMES = [
     "让球次选", "净胜球概率分布", "让球结果概率", "概率来源", "让球推导版本",
     # 半全场来源标记（尾部追加，用于区分模型原始/程序修正/程序兜底/非法清空/未输出）
     "半全场来源",
-    # 分玩法信心（尾部追加）：让球/总进球/半全场独立信心，胜平负/比分沿用场级信心指数
+    # 分玩法信心（尾部追加）：让球信心=程序按 v2 净胜球概率质量映射的 4–8 整数
+    # （非模型主观信心；v1/概率缺失时留空），总进球/半全场为模型独立信心
     "让球信心指数", "总进球信心指数", "半全场信心指数",
 ]
 
@@ -1294,7 +1357,8 @@ def build_result_row(parsed, match_data, match_num, league, handicap_line, check
             return " / ".join(str(v) for v in val)
         return str(val or "")
 
-    # 分玩法信心：让球/总进球/半全场三个玩法各自独立信心，缺失或非法时留空（不伪造、不回退场级）
+    # 分玩法信心：让球为程序按概率质量映射（口径见 map_probability_mass_to_handicap_confidence），
+    # 总进球/半全场为模型独立信心；缺失或非法时留空（不伪造、不回退场级）
     play_conf = parsed.get("分玩法信心")
     if not isinstance(play_conf, dict):
         play_conf = {}
